@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seyirlik: IMDb puanı en yüksek yerli ve yabancı dizileri keşfet, izleme listeni oluştur, bu akşam ne izleyeceğine birlikte karar verelim.">
+  <title>Seyirlik | Yerli ve Yabancı Dizi Rehberi</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tema sayfa çizilmeden önce uygulanır; böylece koyu temada beyaz yanıp sönme olmaz -->
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/diziler.js" defer></script>
+  <script src="js/anasayfa.js" defer></script>
+</head>
+<body>
+  <a class="atla-linki" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-bilgi">
+    <div class="kapsayici ust-bilgi__ic">
+      <a class="logo" href="index.html">
+        <img class="logo__resim" src="img/logo.svg" alt="Seyirlik logosu: göz biçiminde oynat düğmesi" width="36" height="36">
+        <span class="logo__yazi">Seyirlik</span>
+      </a>
+
+      <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-dugmesi__cizgiler" aria-hidden="true"></span>
+        <span class="menu-dugmesi__yazi">Menü</span>
+      </button>
+
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul class="ana-menu__liste">
+          <li><a class="ana-menu__link" href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a class="ana-menu__link" href="diziler.html">Diziler</a></li>
+          <li><a class="ana-menu__link" href="kesfet.html">Keşfet</a></li>
+          <li><a class="ana-menu__link" href="iletisim.html">İletişim</a></li>
+        </ul>
+        <div class="ana-menu__araclar">
+          <a class="listem-linki" href="diziler.html?liste=1">
+            <span class="listem-linki__ikon" aria-hidden="true">♥</span>
+            Listem
+            <span class="listem-linki__sayi" id="listemSayisi">0</span>
+          </a>
+          <button class="tema-dugmesi" id="temaDugmesi" type="button">
+            <span class="tema-dugmesi__ikon" aria-hidden="true">☾</span>
+            <span class="tema-dugmesi__yazi">Koyu tema</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="vitrin" id="vitrin" aria-roledescription="döngü" aria-label="Öne çıkan diziler">
+      <h1 class="gorunmez">Seyirlik: IMDb'de en yüksek puanlı yerli ve yabancı diziler</h1>
+      <div class="vitrin__arka" id="vitrinArka" aria-hidden="true"></div>
+      <div class="kapsayici vitrin__ic">
+        <div class="vitrin__metin" id="vitrinMetin" aria-live="polite">
+          <p class="vitrin__ust">IMDb zirvesinden</p>
+          <h2 class="vitrin__baslik">Bu akşam ne izlesem diye düşünme.</h2>
+          <p class="vitrin__ozet">IMDb'de en yüksek puanı alan 12 yerli ve 12 yabancı dizi tek yerde. Öne çıkanlar yükleniyor…</p>
+        </div>
+        <div class="vitrin__afis" id="vitrinAfis"></div>
+      </div>
+      <div class="kapsayici vitrin__kontroller">
+        <button class="yuvarlak-dugme" type="button" id="vitrinOnceki" aria-label="Önceki dizi">‹</button>
+        <div class="vitrin__noktalar" id="vitrinNoktalar"></div>
+        <button class="yuvarlak-dugme" type="button" id="vitrinSonraki" aria-label="Sonraki dizi">›</button>
+        <button class="vitrin__durdur" type="button" id="vitrinDurdur" aria-pressed="false">Durdur</button>
+      </div>
+      <div class="vitrin__ilerleme" aria-hidden="true"><span id="vitrinIlerleme"></span></div>
+    </section>
+
+    <div class="kapsayici">
+      <div class="durum-alani" id="anaDurum" aria-live="polite"></div>
+    </div>
+
+    <section class="bolum" aria-labelledby="seciciBaslik">
+      <div class="kapsayici secici">
+        <div class="secici__metin">
+          <p class="ust-etiket">Kararsız mısın?</p>
+          <h2 class="bolum__baslik" id="seciciBaslik">Bu akşam ne izlesem?</h2>
+          <p class="bolum__aciklama">Ne tür bir dizi istediğini seç, gerisini Seyirlik halletsin.</p>
+          <form class="secici__form" id="seciciFormu">
+            <fieldset class="secim-grubu">
+              <legend class="etiket">Yapım</legend>
+              <div class="secim-grubu__secenekler">
+                <input class="secim-grubu__girdi" type="radio" name="seciciKoken" id="seciciHepsi" value="hepsi" checked>
+                <label class="secim-grubu__etiket" for="seciciHepsi">Fark etmez</label>
+                <input class="secim-grubu__girdi" type="radio" name="seciciKoken" id="seciciYerli" value="yerli">
+                <label class="secim-grubu__etiket" for="seciciYerli">Yerli</label>
+                <input class="secim-grubu__girdi" type="radio" name="seciciKoken" id="seciciYabanci" value="yabanci">
+                <label class="secim-grubu__etiket" for="seciciYabanci">Yabancı</label>
+              </div>
+            </fieldset>
+            <div class="secici__satir">
+              <div class="alan">
+                <label class="etiket" for="seciciTur">Tür</label>
+                <select class="girdi" id="seciciTur" name="seciciTur">
+                  <option value="hepsi">Fark etmez</option>
+                </select>
+              </div>
+              <div class="alan">
+                <div class="kaydirici-basligi">
+                  <label class="etiket" for="seciciPuan">En düşük IMDb puanı</label>
+                  <output class="imdb-rozeti" id="seciciPuanDegeri" for="seciciPuan">8.6</output>
+                </div>
+                <input class="kaydirici" type="range" id="seciciPuan" name="seciciPuan" min="8.6" max="9.5" step="0.1" value="8.6">
+              </div>
+            </div>
+            <button class="dugme dugme--birincil dugme--buyuk" type="submit" id="seciciDugmesi">Bana bir dizi seç</button>
+          </form>
+        </div>
+        <div class="secici__sonuc" id="seciciSonuc" aria-live="polite">
+          <div class="secici__bos">
+            <span class="secici__soru" aria-hidden="true">?</span>
+            <p>Seçimini yap ve düğmeye bas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum bolum--koyu" aria-labelledby="yabanciBaslik">
+      <div class="kapsayici">
+        <div class="serit-basligi">
+          <div>
+            <p class="ust-etiket">IMDb Top 250'den</p>
+            <h2 class="bolum__baslik" id="yabanciBaslik">Yabancı dizilerde zirve</h2>
+          </div>
+          <div class="serit-basligi__eylemler">
+            <a class="metin-linki" href="diziler.html?koken=yabanci">Tümünü gör</a>
+            <button class="yuvarlak-dugme" type="button" data-serit="yabanciSerit" data-yon="-1" aria-label="Yabancı dizilerde sola kaydır">‹</button>
+            <button class="yuvarlak-dugme" type="button" data-serit="yabanciSerit" data-yon="1" aria-label="Yabancı dizilerde sağa kaydır">›</button>
+          </div>
+        </div>
+        <div class="serit" id="yabanciSerit" tabindex="0" aria-label="Yabancı diziler, yatay kaydırılabilir"></div>
+      </div>
+    </section>
+
+    <section class="bolum bolum--koyu" aria-labelledby="yerliBaslik">
+      <div class="kapsayici">
+        <div class="serit-basligi">
+          <div>
+            <p class="ust-etiket">IMDb puanına göre</p>
+            <h2 class="bolum__baslik" id="yerliBaslik">Yerli dizilerde zirve</h2>
+          </div>
+          <div class="serit-basligi__eylemler">
+            <a class="metin-linki" href="diziler.html?koken=yerli">Tümünü gör</a>
+            <button class="yuvarlak-dugme" type="button" data-serit="yerliSerit" data-yon="-1" aria-label="Yerli dizilerde sola kaydır">‹</button>
+            <button class="yuvarlak-dugme" type="button" data-serit="yerliSerit" data-yon="1" aria-label="Yerli dizilerde sağa kaydır">›</button>
+          </div>
+        </div>
+        <div class="serit" id="yerliSerit" tabindex="0" aria-label="Yerli diziler, yatay kaydırılabilir"></div>
+        <p class="kaynak-notu" id="imdbNotu"></p>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="ozetBaslik">
+      <div class="kapsayici">
+        <h2 class="bolum__baslik" id="ozetBaslik">Rakamlarla Seyirlik</h2>
+        <ul class="sayac-listesi">
+          <li class="sayac"><span class="sayac__deger" id="sayacYerli">–</span><span class="sayac__etiket">yerli dizi</span></li>
+          <li class="sayac"><span class="sayac__deger" id="sayacYabanci">–</span><span class="sayac__etiket">yabancı dizi</span></li>
+          <li class="sayac"><span class="sayac__deger" id="sayacPuan">–</span><span class="sayac__etiket">ortalama IMDb puanı</span></li>
+          <li class="sayac"><span class="sayac__deger" id="sayacListe">0</span><span class="sayac__etiket">dizi listende</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="turBaslik">
+      <div class="kapsayici">
+        <h2 class="bolum__baslik" id="turBaslik">Türe göre göz at</h2>
+        <ul class="tur-izgarasi" id="turListesi"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi__izgara">
+      <section class="alt-bilgi__bolum" aria-labelledby="altHakkinda">
+        <h2 class="alt-bilgi__baslik" id="altHakkinda">Seyirlik</h2>
+        <p>IMDb'de en yüksek puanı alan yerli ve yabancı dizileri tek yerde toplayan, izleme listeni tutan bir dizi rehberi.</p>
+      </section>
+      <nav class="alt-bilgi__bolum" aria-labelledby="altSayfalar">
+        <h2 class="alt-bilgi__baslik" id="altSayfalar">Sayfalar</h2>
+        <ul class="alt-bilgi__liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="diziler.html">Diziler</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <section class="alt-bilgi__bolum" aria-labelledby="altKaynak">
+        <h2 class="alt-bilgi__baslik" id="altKaynak">Veri kaynakları</h2>
+        <p>Dizi listesi: projedeki <code>data/diziler.json</code>. Afişler ve Keşfet araması: anahtarsız <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API</a> (CC BY-SA). Puanlar: IMDb kullanıcı puanları.</p>
+      </section>
+    </div>
+    <div class="kapsayici alt-bilgi__imza">
+      <p>© <span id="yil">2026</span> Seyirlik · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Zümre Uykun</p>
+    </div>
+  </footer>
+</body>
+</html>

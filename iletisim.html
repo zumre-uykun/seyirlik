@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seyirlik'e dizi öner, hata bildir ya da bize yaz.">
+  <title>İletişim ve Dizi Önerisi | Seyirlik</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tema sayfa çizilmeden önce uygulanır; böylece koyu temada beyaz yanıp sönme olmaz -->
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/iletisim.js" defer></script>
+</head>
+<body>
+  <a class="atla-linki" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-bilgi">
+    <div class="kapsayici ust-bilgi__ic">
+      <a class="logo" href="index.html">
+        <img class="logo__resim" src="img/logo.svg" alt="Seyirlik logosu: göz biçiminde oynat düğmesi" width="36" height="36">
+        <span class="logo__yazi">Seyirlik</span>
+      </a>
+
+      <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-dugmesi__cizgiler" aria-hidden="true"></span>
+        <span class="menu-dugmesi__yazi">Menü</span>
+      </button>
+
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul class="ana-menu__liste">
+          <li><a class="ana-menu__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="ana-menu__link" href="diziler.html">Diziler</a></li>
+          <li><a class="ana-menu__link" href="kesfet.html">Keşfet</a></li>
+          <li><a class="ana-menu__link" href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+        <div class="ana-menu__araclar">
+          <a class="listem-linki" href="diziler.html?liste=1">
+            <span class="listem-linki__ikon" aria-hidden="true">♥</span>
+            Listem
+            <span class="listem-linki__sayi" id="listemSayisi">0</span>
+          </a>
+          <button class="tema-dugmesi" id="temaDugmesi" type="button">
+            <span class="tema-dugmesi__ikon" aria-hidden="true">☾</span>
+            <span class="tema-dugmesi__yazi">Koyu tema</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi" aria-labelledby="iletisimBaslik">
+      <div class="kapsayici">
+        <p class="ust-etiket">İletişim</p>
+        <h1 class="sayfa-basi__baslik" id="iletisimBaslik">Bize yaz, dizi öner</h1>
+        <p class="sayfa-basi__aciklama">Listeye eklenmesini istediğin bir dizi ya da sitede gördüğün bir hata varsa aşağıdaki formu doldur. Yazdıkların sen yazdıkça taslak olarak bu tarayıcıda saklanır.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum--sik" aria-label="İletişim formu ve bilgiler">
+      <div class="kapsayici iletisim-izgarasi">
+        <div class="form-kutusu">
+          <form class="form" id="iletisimFormu" action="#" method="post">
+            <div class="alan">
+              <label class="etiket" for="adSoyad">Zümre Uykun <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input class="girdi" type="text" id="adSoyad" name="adSoyad" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="adSoyadHata">
+              <p class="alan-hatasi" id="adSoyadHata" aria-live="polite"></p>
+            </div>
+
+            <div class="alan">
+              <label class="etiket" for="eposta">E-posta <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input class="girdi" type="email" id="eposta" name="eposta" required maxlength="100" autocomplete="email" placeholder="ad@ornek.com" aria-describedby="epostaHata">
+              <p class="alan-hatasi" id="epostaHata" aria-live="polite"></p>
+            </div>
+
+            <div class="alan">
+              <label class="etiket" for="konu">Konu <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select class="girdi" id="konu" name="konu" required aria-describedby="konuHata">
+                <option value="">Bir konu seç</option>
+                <option value="oneri">Dizi önerisi</option>
+                <option value="hata">Hata bildirimi</option>
+                <option value="diger">Diğer</option>
+              </select>
+              <p class="alan-hatasi" id="konuHata" aria-live="polite"></p>
+            </div>
+
+            <div class="alan alan--gizli" id="diziAdiAlani">
+              <label class="etiket" for="diziAdi">Önerdiğin dizinin adı <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input class="girdi" type="text" id="diziAdi" name="diziAdi" minlength="2" maxlength="80" aria-describedby="diziAdiHata">
+              <p class="alan-hatasi" id="diziAdiHata" aria-live="polite"></p>
+            </div>
+
+            <div class="alan">
+              <label class="etiket" for="mesaj">Mesajın <span class="zorunlu" aria-hidden="true">*</span></label>
+              <textarea class="girdi girdi--metin" id="mesaj" name="mesaj" rows="6" required minlength="20" maxlength="500" aria-describedby="mesajSayac mesajHata"></textarea>
+              <p class="alan-ipucu" id="mesajSayac">0 / 500 karakter (en az 20)</p>
+              <p class="alan-hatasi" id="mesajHata" aria-live="polite"></p>
+            </div>
+
+            <div class="alan alan--onay">
+              <input class="onay-kutusu" type="checkbox" id="onay" name="onay" required aria-describedby="onayHata">
+              <label for="onay">Mesajıma e-posta ile yanıt verilmesini kabul ediyorum. <span class="zorunlu" aria-hidden="true">*</span></label>
+              <p class="alan-hatasi" id="onayHata" aria-live="polite"></p>
+            </div>
+
+            <p class="form__ozet" id="formOzet" role="alert"></p>
+
+            <div class="form__eylemler">
+              <button class="dugme dugme--birincil" type="submit" id="gonderDugmesi">Gönder</button>
+              <button class="dugme dugme--sade" type="button" id="taslakSilDugmesi">Formu temizle</button>
+              <span class="taslak-durumu" id="taslakDurumu" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="basari-kutusu" id="basariKutusu" tabindex="-1" hidden>
+            <h2 class="basari-kutusu__baslik">Mesajın alındı</h2>
+            <p id="basariMetni"></p>
+            <button class="dugme dugme--ikincil" type="button" id="yeniMesajDugmesi">Yeni mesaj yaz</button>
+          </div>
+        </div>
+
+        <aside class="bilgi-kutusu" aria-labelledby="bilgiBaslik">
+          <h2 class="bilgi-kutusu__baslik" id="bilgiBaslik">Diğer yollar</h2>
+          <dl class="bilgi-listesi">
+            <dt>E-posta</dt>
+            <dd>merhaba@seyirlik.ornek</dd>
+            <dt>Yanıt süresi</dt>
+            <dd>Genellikle 2 iş günü</dd>
+          </dl>
+          <h3 class="bilgi-kutusu__alt-baslik">Sık sorulanlar</h3>
+          <details class="sss">
+            <summary>İzleme listem nerede saklanıyor?</summary>
+            <p>Yalnızca kendi tarayıcında (localStorage). Başka bir cihazdan girersen listen boş görünür.</p>
+          </details>
+          <details class="sss">
+            <summary>Afişler nereden geliyor?</summary>
+            <p>Afişler, dizi bilgilerini paylaşan açık bir veritabanı olan TVmaze'den canlı olarak yüklenir. TVmaze'de afişi olmayan diziler için Seyirlik'in kendi kapak tasarımı görünür.</p>
+          </details>
+          <details class="sss">
+            <summary>Form gerçekten gönderiliyor mu?</summary>
+            <p>Bu bir ders projesi olduğu için sunucu yok; form doğrulanır, gönderim taklit edilir ve sana onay mesajı gösterilir.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi__izgara">
+      <section class="alt-bilgi__bolum" aria-labelledby="altHakkinda">
+        <h2 class="alt-bilgi__baslik" id="altHakkinda">Seyirlik</h2>
+        <p>IMDb'de en yüksek puanı alan yerli ve yabancı dizileri tek yerde toplayan, izleme listeni tutan bir dizi rehberi.</p>
+      </section>
+      <nav class="alt-bilgi__bolum" aria-labelledby="altSayfalar">
+        <h2 class="alt-bilgi__baslik" id="altSayfalar">Sayfalar</h2>
+        <ul class="alt-bilgi__liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="diziler.html">Diziler</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <section class="alt-bilgi__bolum" aria-labelledby="altKaynak">
+        <h2 class="alt-bilgi__baslik" id="altKaynak">Veri kaynakları</h2>
+        <p>Dizi listesi: projedeki <code>data/diziler.json</code>. Afişler ve Keşfet araması: anahtarsız <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API</a> (CC BY-SA). Puanlar: IMDb kullanıcı puanları.</p>
+      </section>
+    </div>
+    <div class="kapsayici alt-bilgi__imza">
+      <p>© <span id="yil">2026</span> Seyirlik · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Zümre Uykun</p>
+    </div>
+  </footer>
+</body>
+</html>

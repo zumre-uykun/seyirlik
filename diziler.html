@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seyirlik dizi listesi: yerli ve yabancı dizileri ayır, ara, türe göre süz, izleme listeni oluştur.">
+  <title>Diziler | Seyirlik</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tema sayfa çizilmeden önce uygulanır; böylece koyu temada beyaz yanıp sönme olmaz -->
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/diziler.js" defer></script>
+  <script src="js/liste.js" defer></script>
+</head>
+<body>
+  <a class="atla-linki" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-bilgi">
+    <div class="kapsayici ust-bilgi__ic">
+      <a class="logo" href="index.html">
+        <img class="logo__resim" src="img/logo.svg" alt="Seyirlik logosu: göz biçiminde oynat düğmesi" width="36" height="36">
+        <span class="logo__yazi">Seyirlik</span>
+      </a>
+
+      <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-dugmesi__cizgiler" aria-hidden="true"></span>
+        <span class="menu-dugmesi__yazi">Menü</span>
+      </button>
+
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul class="ana-menu__liste">
+          <li><a class="ana-menu__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="ana-menu__link" href="diziler.html" aria-current="page">Diziler</a></li>
+          <li><a class="ana-menu__link" href="kesfet.html">Keşfet</a></li>
+          <li><a class="ana-menu__link" href="iletisim.html">İletişim</a></li>
+        </ul>
+        <div class="ana-menu__araclar">
+          <a class="listem-linki" href="diziler.html?liste=1">
+            <span class="listem-linki__ikon" aria-hidden="true">♥</span>
+            Listem
+            <span class="listem-linki__sayi" id="listemSayisi">0</span>
+          </a>
+          <button class="tema-dugmesi" id="temaDugmesi" type="button">
+            <span class="tema-dugmesi__ikon" aria-hidden="true">☾</span>
+            <span class="tema-dugmesi__yazi">Koyu tema</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi" aria-labelledby="listeBaslik">
+      <div class="kapsayici sayfa-basi__ic">
+        <div>
+          <p class="ust-etiket">Katalog</p>
+          <h1 class="sayfa-basi__baslik" id="listeBaslik">Diziler</h1>
+          <p class="sayfa-basi__aciklama">IMDb puanı en yüksek 12 yerli ve 12 yabancı dizi. Bir afişe tıkla, ayrıntıları aç; ♥ ile izleme listene ekle.</p>
+        </div>
+        <p class="kisayol-ipucu">Aramaya atlamak için <kbd>/</kbd> tuşuna bas</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum--sik" aria-label="Dizi listesi ve filtreler">
+      <div class="kapsayici">
+        <form class="arac-cubugu" id="filtreFormu" role="search" aria-label="Dizi filtreleri">
+          <div class="arac-cubugu__satir">
+            <div class="arama-kutusu">
+              <label class="gorunmez" for="aramaKutusu">Dizi ara</label>
+              <span class="arama-kutusu__ikon" aria-hidden="true">⌕</span>
+              <input class="girdi arama-kutusu__girdi" type="search" id="aramaKutusu" name="arama" placeholder="Dizi adı veya ülke ara" autocomplete="off">
+            </div>
+            <fieldset class="secim-grubu" id="kokenSecimi">
+              <legend class="gorunmez">Yapım</legend>
+              <div class="secim-grubu__secenekler">
+                <input class="secim-grubu__girdi" type="radio" name="koken" id="kokenHepsi" value="hepsi" checked>
+                <label class="secim-grubu__etiket" for="kokenHepsi">Hepsi</label>
+                <input class="secim-grubu__girdi" type="radio" name="koken" id="kokenYerli" value="yerli">
+                <label class="secim-grubu__etiket" for="kokenYerli">Yerli</label>
+                <input class="secim-grubu__girdi" type="radio" name="koken" id="kokenYabanci" value="yabanci">
+                <label class="secim-grubu__etiket" for="kokenYabanci">Yabancı</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="arac-cubugu__satir arac-cubugu__satir--alt">
+            <div class="cip-grubu__liste" id="turCipleri" role="group" aria-label="Tür">
+              <button class="cip" type="button" data-tur="hepsi" aria-pressed="true">Tüm türler</button>
+            </div>
+            <div class="arac-cubugu__sag">
+              <label class="anahtar">
+                <input class="anahtar__girdi" type="checkbox" id="sadeceListem" name="liste">
+                <span class="anahtar__yol" aria-hidden="true"></span>
+                Yalnızca listem
+              </label>
+              <label class="gorunmez" for="siralamaSecimi">Sırala</label>
+              <select class="girdi girdi--kucuk" id="siralamaSecimi" name="siralama">
+                <option value="puan">IMDb puanı</option>
+                <option value="ad">Ada göre (A–Z)</option>
+                <option value="yeni">En yeni</option>
+                <option value="eski">En eski</option>
+              </select>
+              <div class="gorunum-secimi" role="group" aria-label="Görünüm">
+                <button class="gorunum-secimi__dugme" type="button" data-gorunum="izgara" aria-pressed="true" aria-label="Izgara görünümü">▦</button>
+                <button class="gorunum-secimi__dugme" type="button" data-gorunum="liste" aria-pressed="false" aria-label="Liste görünümü">☰</button>
+              </div>
+              <button class="dugme dugme--sade dugme--kucuk" type="reset" id="filtreSifirla">Sıfırla</button>
+            </div>
+          </div>
+        </form>
+
+        <p class="sonuc-bilgisi" id="sonucBilgisi" aria-live="polite"></p>
+        <div class="durum-alani" id="listeDurum" aria-live="polite"></div>
+        <div class="dizi-gruplari" id="diziListesi"></div>
+        <p class="kaynak-notu" id="imdbNotu"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi__izgara">
+      <section class="alt-bilgi__bolum" aria-labelledby="altHakkinda">
+        <h2 class="alt-bilgi__baslik" id="altHakkinda">Seyirlik</h2>
+        <p>IMDb'de en yüksek puanı alan yerli ve yabancı dizileri tek yerde toplayan, izleme listeni tutan bir dizi rehberi.</p>
+      </section>
+      <nav class="alt-bilgi__bolum" aria-labelledby="altSayfalar">
+        <h2 class="alt-bilgi__baslik" id="altSayfalar">Sayfalar</h2>
+        <ul class="alt-bilgi__liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="diziler.html">Diziler</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <section class="alt-bilgi__bolum" aria-labelledby="altKaynak">
+        <h2 class="alt-bilgi__baslik" id="altKaynak">Veri kaynakları</h2>
+        <p>Dizi listesi: projedeki <code>data/diziler.json</code>. Afişler ve Keşfet araması: anahtarsız <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API</a> (CC BY-SA). Puanlar: IMDb kullanıcı puanları.</p>
+      </section>
+    </div>
+    <div class="kapsayici alt-bilgi__imza">
+      <p>© <span id="yil">2026</span> Seyirlik · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Zümre Uykun</p>
+    </div>
+  </footer>
+</body>
+</html>

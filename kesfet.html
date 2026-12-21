@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TVmaze API ile binlerce dizi arasında arama yap.">
+  <title>Keşfet | Seyirlik</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tema sayfa çizilmeden önce uygulanır; böylece koyu temada beyaz yanıp sönme olmaz -->
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/kesfet.js" defer></script>
+</head>
+<body>
+  <a class="atla-linki" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-bilgi">
+    <div class="kapsayici ust-bilgi__ic">
+      <a class="logo" href="index.html">
+        <img class="logo__resim" src="img/logo.svg" alt="Seyirlik logosu: göz biçiminde oynat düğmesi" width="36" height="36">
+        <span class="logo__yazi">Seyirlik</span>
+      </a>
+
+      <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-dugmesi__cizgiler" aria-hidden="true"></span>
+        <span class="menu-dugmesi__yazi">Menü</span>
+      </button>
+
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul class="ana-menu__liste">
+          <li><a class="ana-menu__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="ana-menu__link" href="diziler.html">Diziler</a></li>
+          <li><a class="ana-menu__link" href="kesfet.html" aria-current="page">Keşfet</a></li>
+          <li><a class="ana-menu__link" href="iletisim.html">İletişim</a></li>
+        </ul>
+        <div class="ana-menu__araclar">
+          <a class="listem-linki" href="diziler.html?liste=1">
+            <span class="listem-linki__ikon" aria-hidden="true">♥</span>
+            Listem
+            <span class="listem-linki__sayi" id="listemSayisi">0</span>
+          </a>
+          <button class="tema-dugmesi" id="temaDugmesi" type="button">
+            <span class="tema-dugmesi__ikon" aria-hidden="true">☾</span>
+            <span class="tema-dugmesi__yazi">Koyu tema</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi" aria-labelledby="kesfetBaslik">
+      <div class="kapsayici">
+        <p class="ust-etiket">TVmaze ile canlı arama</p>
+        <h1 class="sayfa-basi__baslik" id="kesfetBaslik">Listenin dışını keşfet</h1>
+        <p class="sayfa-basi__aciklama">Aradığın dizi listemizde yoksa burada ara. Sonuçlar ve afişler, anahtar gerektirmeyen açık bir dizi veritabanı olan TVmaze'den canlı olarak gelir.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum--sik" aria-label="TVmaze araması">
+      <div class="kapsayici">
+        <form class="arama-formu" id="kesfetFormu" novalidate>
+          <div class="arama-formu__satir">
+            <label class="gorunmez" for="kesfetKutusu">Dizi adı</label>
+            <input class="girdi arama-formu__girdi" type="search" id="kesfetKutusu" name="sorgu" placeholder="Dizi adı yaz, ör. The Last of Us" required minlength="2" maxlength="80" aria-describedby="kesfetHata">
+            <button class="dugme dugme--birincil" type="submit" id="kesfetDugmesi">Ara</button>
+          </div>
+          <p class="alan-hatasi" id="kesfetHata" aria-live="polite"></p>
+        </form>
+
+        <section class="cip-grubu" aria-labelledby="oneriBaslik">
+          <h2 class="cip-grubu__baslik" id="oneriBaslik">Hızlı aramalar</h2>
+          <div class="cip-grubu__liste" id="hizliAramalar">
+            <button class="cip" type="button" data-sorgu="The Last of Us">The Last of Us</button>
+            <button class="cip" type="button" data-sorgu="Severance">Severance</button>
+            <button class="cip" type="button" data-sorgu="Shogun">Shōgun</button>
+            <button class="cip" type="button" data-sorgu="The Bear">The Bear</button>
+          </div>
+        </section>
+
+        <section class="cip-grubu" id="sonAramaKutusu" aria-labelledby="sonBaslik">
+          <h2 class="cip-grubu__baslik" id="sonBaslik">Son aramaların</h2>
+          <div class="cip-grubu__liste" id="sonAramalar"></div>
+        </section>
+
+        <p class="sonuc-bilgisi" id="kesfetBilgi" aria-live="polite"></p>
+        <div class="durum-alani" id="kesfetDurum" aria-live="polite"></div>
+        <div class="sonuc-izgarasi" id="kesfetSonuclari"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi__izgara">
+      <section class="alt-bilgi__bolum" aria-labelledby="altHakkinda">
+        <h2 class="alt-bilgi__baslik" id="altHakkinda">Seyirlik</h2>
+        <p>IMDb'de en yüksek puanı alan yerli ve yabancı dizileri tek yerde toplayan, izleme listeni tutan bir dizi rehberi.</p>
+      </section>
+      <nav class="alt-bilgi__bolum" aria-labelledby="altSayfalar">
+        <h2 class="alt-bilgi__baslik" id="altSayfalar">Sayfalar</h2>
+        <ul class="alt-bilgi__liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="diziler.html">Diziler</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <section class="alt-bilgi__bolum" aria-labelledby="altKaynak">
+        <h2 class="alt-bilgi__baslik" id="altKaynak">Veri kaynakları</h2>
+        <p>Dizi listesi: projedeki <code>data/diziler.json</code>. Afişler ve Keşfet araması: anahtarsız <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API</a> (CC BY-SA). Puanlar: IMDb kullanıcı puanları.</p>
+      </section>
+    </div>
+    <div class="kapsayici alt-bilgi__imza">
+      <p>© <span id="yil">2026</span> Seyirlik · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Zümre Uykun</p>
+    </div>
+  </footer>
+</body>
+</html>

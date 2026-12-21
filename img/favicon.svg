@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Seyirlik logosu">
+<rect width="64" height="64" rx="16" fill="#ff5a5f"/>
+<path d="M8 32 Q32 8 56 32 Q32 56 8 32 Z" fill="#14161c"/>
+<circle cx="32" cy="32" r="11" fill="#ffffff"/>
+<path d="M29 26.5 L38 32 L29 37.5 Z" fill="#ff5a5f"/>
+</svg>

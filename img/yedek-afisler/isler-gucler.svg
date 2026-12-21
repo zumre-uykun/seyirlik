@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="İşler Güçler için Seyirlik özel kapak tasarımı">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6b4f3a"/><stop offset="1" stop-color="#201a14"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="240" height="360" fill="url(#g)"/>
+<circle cx="40" cy="60" r="14" fill="#f2cc8f" opacity=".3"/><circle cx="78" cy="94" r="20" fill="#f2cc8f" opacity=".4"/><circle cx="116" cy="60" r="26" fill="#f2cc8f" opacity=".5"/><circle cx="154" cy="94" r="14" fill="#f2cc8f" opacity=".6"/><circle cx="192" cy="60" r="20" fill="#f2cc8f" opacity=".3"/><circle cx="230" cy="94" r="26" fill="#f2cc8f" opacity=".4"/>
+<rect width="240" height="360" fill="url(#k)"/>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#f2cc8f">YERLİ DİZİ</text>
+<text x="22" y="198" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">İŞLER</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">GÜÇLER</text>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#f2cc8f" stroke-width="3"/>
+<text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">2012–2013  ·  Türkiye</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#f2cc8f">★ 8.6</text>
+</svg>

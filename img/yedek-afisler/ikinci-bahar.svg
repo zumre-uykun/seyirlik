@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="İkinci Bahar için Seyirlik özel kapak tasarımı">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#9b2226"/><stop offset="1" stop-color="#2d0a0a"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="240" height="360" fill="url(#g)"/>
+<circle cx="170" cy="96" r="78" fill="#ffb703" opacity=".22"/><circle cx="200" cy="70" r="40" fill="#ffb703" opacity=".35"/>
+<rect width="240" height="360" fill="url(#k)"/>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ffb703">YERLİ DİZİ</text>
+<text x="22" y="198" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">İKİNCİ</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">BAHAR</text>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#ffb703" stroke-width="3"/>
+<text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">1998–2001  ·  Türkiye</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffb703">★ 8.7</text>
+</svg>

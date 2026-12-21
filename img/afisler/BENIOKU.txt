@@ -1,0 +1,3 @@
+Bu klasöre kendi afiş dosyalarını (ör. breaking-bad.jpg) koyabilirsin.
+Sonra data/diziler.json içinde o dizinin "yerelAfis" alanını "img/afisler/breaking-bad.jpg" yap.
+Yerel afişi olan dizi için TVmaze'ye istek gönderilmez.

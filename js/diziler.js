@@ -24,7 +24,7 @@ const VIKIPEDI_API_ADRESLERI = {
 const VIKIPEDI_SAYFA_DESENI = /^(en|tr):([^\n#<>[\]{}|]{1,120})$/;
 const VIKIPEDI_AFIS_DESENI = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(en|tr|commons)\/[^\s"<>\\]+$/;
 const AFIS_ONBELLEK_SURESI_MS = 7 * 24 * 60 * 60 * 1000; // 7 gün
-const AFIS_ONBELLEK_SURUMU = 2; // afiş kaynakları değişince eski önbellek kayıtları geçersiz sayılır
+const AFIS_ONBELLEK_SURUMU = 3; // afiş kaynakları değişince eski önbellek kayıtları geçersiz sayılır
 
 /* ---------- Veri ---------- */
 
@@ -115,12 +115,11 @@ function yayinYillari(dizi) {
 const bekleyenAfisler = new Map(); // aynı dizi için aynı anda iki istek gitmesin
 
 /*
- * İstek kuyrukları. TVmaze kısa sürede çok istek gelirse yanıt vermez; bu yüzden aynı anda
- * en fazla 2 istek gider ve aralarında kısa bir bekleme olur. Wikipedia daha hızlı yanıt verir.
+ * TVmaze kısa sürede çok istek gelirse yanıt vermez; bu yüzden istekler kuyruğa konur:
+ * aynı anda en fazla 2 istek gider ve aralarında kısa bir bekleme olur.
  */
 const KUYRUKLAR = {
-  tvmaze: { bekleyen: [], calisan: 0, enFazla: 2, beklemeMs: 350 },
-  vikipedi: { bekleyen: [], calisan: 0, enFazla: 4, beklemeMs: 0 }
+  tvmaze: { bekleyen: [], calisan: 0, enFazla: 2, beklemeMs: 350 }
 };
 
 function afisOnbelleginiOku(id) {
@@ -183,16 +182,22 @@ function vikipediSayfasiniCoz(dizi) {
 }
 
 /*
- * Wikipedia'ya sorar; maddenin ana görselini (filmlerde afiş) döndürür (yoksa null).
- * MediaWiki API'si anahtar istemez; origin=* tarayıcıdan doğrudan çağrılabilmesini sağlar.
- * pilicense=any: film afişleri telifli olduğu için "yalnızca özgür görseller" süzgeci kapatılır.
- * Görsel projeye kopyalanmaz, Wikipedia'nın sunucusundan gösterilir.
+ * Wikipedia'dan afiş. MediaWiki API'si anahtar istemez; origin=* tarayıcıdan doğrudan
+ * çağrılabilmesini sağlar. pilicense=any: film afişleri telifli olduğu için "yalnızca özgür
+ * görseller" süzgeci kapatılır. Görseller projeye kopyalanmaz, Wikipedia'nın sunucusundan gösterilir.
+ *
+ * Wikimedia çok sık istek gelirse 429 (Too many requests) döndürür. Bu yüzden her film için
+ * ayrı istek atılmaz: kısa süre içinde gelen afiş istekleri toplanır ve tek istekte en fazla
+ * 50 madde birlikte sorulur. Görsel genişliği Wikimedia'nın standart küçük resim boyutlarından
+ * biridir (500 px).
  */
-async function vikipediAfisiniBul(dizi) {
-  const sayfa = vikipediSayfasiniCoz(dizi);
-  if (!sayfa) {
-    return null;
-  }
+const VIKIPEDI_TOPLAMA_MS = 120;
+const VIKIPEDI_EN_FAZLA_MADDE = 50;
+const vikipediBekleyenler = { en: [], tr: [] };
+const vikipediZamanlayicilari = { en: null, tr: null };
+
+/* Birden çok maddeyi tek istekte sorar; "istenen başlık -> afiş" eşlemesi döndürür */
+async function vikipediAfisleriniGetir(dil, basliklar) {
   const parametreler = new URLSearchParams({
     action: 'query',
     format: 'json',
@@ -200,23 +205,72 @@ async function vikipediAfisiniBul(dizi) {
     origin: '*',
     redirects: '1',
     prop: 'pageimages',
-    piprop: 'thumbnail|original',
-    pithumbsize: '400',
+    piprop: 'thumbnail',
+    pithumbsize: '500',
     pilicense: 'any',
-    titles: sayfa.baslik
+    pilimit: String(VIKIPEDI_EN_FAZLA_MADDE),
+    titles: basliklar.join('|')
   });
-  const yanit = await fetch(`${VIKIPEDI_API_ADRESLERI[sayfa.dil]}?${parametreler}`);
+  const yanit = await fetch(`${VIKIPEDI_API_ADRESLERI[dil]}?${parametreler}`);
   if (!yanit.ok) {
     throw new Error(`Wikipedia yanıtı: ${yanit.status}`);
   }
   const veri = await yanit.json();
-  const madde = veri && veri.query && Array.isArray(veri.query.pages) ? veri.query.pages[0] : null;
-  if (!madde || madde.missing) {
-    return null;
+  const sorgu = veri && veri.query ? veri.query : {};
+  // Wikipedia başlıkları düzeltebilir ("normalized") ya da yönlendirebilir ("redirects")
+  const yeniAd = new Map();
+  [sorgu.normalized, sorgu.redirects].forEach((liste) => {
+    if (Array.isArray(liste)) {
+      liste.forEach((kayit) => yeniAd.set(kayit.from, kayit.to));
+    }
+  });
+  const maddeler = new Map();
+  (Array.isArray(sorgu.pages) ? sorgu.pages : []).forEach((madde) => {
+    if (madde && typeof madde.title === 'string' && !madde.missing) {
+      maddeler.set(madde.title, madde);
+    }
+  });
+  const sonuc = new Map();
+  basliklar.forEach((baslik) => {
+    let ad = baslik;
+    for (let adim = 0; adim < 3 && yeniAd.has(ad); adim += 1) {
+      ad = yeniAd.get(ad);
+    }
+    const madde = maddeler.get(ad);
+    const adres = madde ? guvenliVikipediAdresi(madde.thumbnail && madde.thumbnail.source) : null;
+    sonuc.set(baslik, adres ? { orta: adres, buyuk: adres } : null);
+  });
+  return sonuc;
+}
+
+/* Toplanan istekleri gönderir; her bekleyene kendi sonucunu iletir */
+async function vikipediBekleyenleriGonder(dil) {
+  vikipediZamanlayicilari[dil] = null;
+  const istekler = vikipediBekleyenler[dil].splice(0, VIKIPEDI_EN_FAZLA_MADDE);
+  if (vikipediBekleyenler[dil].length > 0) {
+    vikipediZamanlayicilari[dil] = setTimeout(() => vikipediBekleyenleriGonder(dil), VIKIPEDI_TOPLAMA_MS);
   }
-  const orta = guvenliVikipediAdresi(madde.thumbnail && madde.thumbnail.source);
-  const buyuk = guvenliVikipediAdresi(madde.original && madde.original.source) || orta;
-  return orta ? { orta, buyuk } : null;
+  const basliklar = [...new Set(istekler.map((istek) => istek.baslik))];
+  try {
+    const sonuclar = await vikipediAfisleriniGetir(dil, basliklar);
+    istekler.forEach((istek) => istek.coz(sonuclar.get(istek.baslik) || null));
+  } catch (hata) {
+    istekler.forEach((istek) => istek.reddet(hata));
+  }
+}
+
+/* Bir yapımın Wikipedia afişini ister (yoksa null) */
+function vikipediAfisiniBul(dizi) {
+  const sayfa = vikipediSayfasiniCoz(dizi);
+  if (!sayfa) {
+    return Promise.resolve(null);
+  }
+  return new Promise((coz, reddet) => {
+    vikipediBekleyenler[sayfa.dil].push({ baslik: sayfa.baslik, coz, reddet });
+    if (!vikipediZamanlayicilari[sayfa.dil]) {
+      vikipediZamanlayicilari[sayfa.dil] = setTimeout(() => vikipediBekleyenleriGonder(sayfa.dil), VIKIPEDI_TOPLAMA_MS);
+    }
+  });
 }
 
 /* Bir işi kuyruğa ekler; sırası gelince çalıştırır ve sonucunu döndürür */
@@ -258,7 +312,7 @@ async function afisKaynagindanBul(dizi) {
       }
     }
   }
-  return kuyrugaEkle('vikipedi', () => vikipediAfisiniBul(dizi));
+  return vikipediAfisiniBul(dizi);
 }
 
 /* Bir dizinin afiş adreslerini verir: { orta, buyuk } ya da null */
@@ -326,7 +380,24 @@ async function afisiYerlestir(resim, dizi, boyut = 'orta') {
   });
 }
 
-function afisResmiOlustur(dizi, sinif, boyut = 'orta') {
+/*
+ * Afişler ekrana yaklaşınca istenir (IntersectionObserver). Böylece sayfa açılır açılmaz
+ * onlarca istek gitmez; yalnızca görünen kartların afişi yüklenir.
+ */
+const afisGozlemcisi = 'IntersectionObserver' in window
+  ? new IntersectionObserver((girdiler, gozlemci) => {
+    girdiler.forEach((girdi) => {
+      if (girdi.isIntersecting) {
+        gozlemci.unobserve(girdi.target);
+        const { dizi, boyut } = girdi.target.afisBekliyor;
+        delete girdi.target.afisBekliyor;
+        afisiYerlestir(girdi.target, dizi, boyut);
+      }
+    });
+  }, { rootMargin: '300px' })
+  : null;
+
+function afisResmiOlustur(dizi, sinif, boyut = 'orta', hemen = false) {
   const resim = ogeOlustur('img', {
     sinif,
     nitelikler: {
@@ -337,7 +408,12 @@ function afisResmiOlustur(dizi, sinif, boyut = 'orta') {
       loading: 'lazy'
     }
   });
-  afisiYerlestir(resim, dizi, boyut);
+  if (hemen || !afisGozlemcisi) {
+    afisiYerlestir(resim, dizi, boyut);
+  } else {
+    resim.afisBekliyor = { dizi, boyut };
+    afisGozlemcisi.observe(resim);
+  }
   return resim;
 }
 

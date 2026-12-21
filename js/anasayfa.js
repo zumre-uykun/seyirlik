@@ -102,7 +102,7 @@
       ])
     );
 
-    const afis = afisResmiOlustur(dizi, 'vitrin__afis-resim', 'buyuk');
+    const afis = afisResmiOlustur(dizi, 'vitrin__afis-resim', 'buyuk', true);
     afis.loading = 'eager';
     vitrinAfis.replaceChildren(afis);
     arkaPlaniAyarla(yedekAfisAdresi(dizi));
@@ -229,7 +229,7 @@
 
   function seciciSonucunuGoster(dizi, adaylar) {
     const sonucIc = ogeOlustur('div', { sinif: 'secici__sonuc-ic' }, [
-      afisResmiOlustur(dizi, 'secici__afis'),
+      afisResmiOlustur(dizi, 'secici__afis', 'orta', true),
       ogeOlustur('div', {}, [
         ogeOlustur('p', { sinif: 'ust-etiket', metin: `${kokenBicimEtiketi(dizi)} · ${dizi.turAdi}` }),
         ogeOlustur('h3', { metin: dizi.ad }),

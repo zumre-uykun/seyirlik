@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Your Name için Seyirlik özel kapak tasarımı">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#9b2226"/><stop offset="1" stop-color="#2d0a0a"/></linearGradient>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#2e2a5c"/><stop offset="1" stop-color="#0f0e17"/></linearGradient>
 <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
 <rect width="240" height="360" fill="url(#g)"/>
-<circle cx="170" cy="90" r="56" fill="#ffb703" opacity=".85"/><path d="M0 150 Q60 120 120 150 T240 140 L240 175 L0 175 Z" fill="#ffb703" opacity=".25"/>
+<circle cx="170" cy="90" r="56" fill="#ff8906" opacity=".85"/><path d="M0 150 Q60 120 120 150 T240 140 L240 175 L0 175 Z" fill="#ff8906" opacity=".25"/>
 <rect width="240" height="360" fill="url(#k)"/>
-<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ffb703">ANİME FİLM</text>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ff8906">ANİME FİLM</text>
 <text x="22" y="236" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5" fill="#ffffff">YOUR NAME</text>
-<line x1="22" y1="300" x2="70" y2="300" stroke="#ffb703" stroke-width="3"/>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#ff8906" stroke-width="3"/>
 <text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">2016  ·  Japonya</text>
-<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffb703">★ 8.4</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ff8906">★ 8.4</text>
 </svg>

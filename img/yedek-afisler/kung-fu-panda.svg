@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Kung Fu Panda için Seyirlik özel kapak tasarımı">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4f772d"/><stop offset="1" stop-color="#132a13"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="240" height="360" fill="url(#g)"/>
+<path d="M30 40 Q120 -10 210 60 T240 140" fill="none" stroke="#ecf39e" stroke-width="10" stroke-linecap="round" opacity=".45"/><circle cx="70" cy="110" r="22" fill="#ecf39e" opacity=".5"/>
+<rect width="240" height="360" fill="url(#k)"/>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ecf39e">YABANCI FİLM</text>
+<text x="22" y="198" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">KUNG FU</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5" fill="#ffffff">PANDA</text>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#ecf39e" stroke-width="3"/>
+<text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">2008  ·  ABD</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ecf39e">★ 7.6</text>
+</svg>

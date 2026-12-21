@@ -6,7 +6,7 @@
  */
 window.YEDEK_DIZI_VERISI = {
   "guncelleme": "2026-12-20",
-  "imdbNotu": "IMDb puanları kullanıcı oylarıyla değişir ve Aralık 2026'da derlenmiş yaklaşık değerlerdir. Yabancı diziler IMDb Top 250 TV listesinden, yerli diziler Onedio'nun 19.09.2026 tarihli IMDb derlemesinden, filmler IMDb sıralamalarını aktaran haber ve listelerden alındı.",
+  "imdbNotu": "IMDb puanları kullanıcı oylarıyla değişir ve Aralık 2026'da derlenmiş yaklaşık değerlerdir. Yabancı diziler IMDb Top 250 TV listesinden, yerli diziler Onedio'nun 19.09.2026 tarihli IMDb derlemesinden, filmler IMDb sıralamalarını aktaran haber ve listelerden alındı. Kurtlar Vadisi Pusu, Prens ve Supernatural için dizilerin IMDb sayfalarındaki puan kullanıldı.",
   "kokenler": {
     "yerli": "Yerli",
     "yabanci": "Yabancı"
@@ -44,6 +44,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.5,
       "ozet": "Kanser teşhisi konan kimya öğretmeni Walter White, ailesine para bırakmak için eski öğrencisi Jesse ile uyuşturucu üretmeye başlar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/breaking-bad.svg"
     },
@@ -63,6 +64,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.4,
       "ozet": "İkinci Dünya Savaşı'nda ABD ordusundaki Easy Bölüğü'nün eğitimden savaşın sonuna kadar uzanan yolculuğunu anlatan mini dizi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/band-of-brothers.svg"
     },
@@ -82,6 +84,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.3,
       "ozet": "1986 Çernobil nükleer felaketini, felaketi durdurmaya çalışan bilim insanları ve sıradan insanlar üzerinden anlatan mini dizi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/chernobyl.svg"
     },
@@ -101,6 +104,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.3,
       "ozet": "Baltimore'da uyuşturucu ticaretini, polis teşkilatını, limanı, okulları ve basını katman katman inceleyen polisiye.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-wire.svg"
     },
@@ -120,6 +124,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.3,
       "ozet": "Dört elementi bükebilen tek kişi olan genç Aang, Ateş Ulusu'nun dünyayı ele geçirmesini durdurmak için yola çıkar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/avatar-the-last-airbender.svg"
     },
@@ -139,6 +144,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.2,
       "ozet": "New Jersey'li mafya babası Tony Soprano'nun suç dünyası, ailesi ve psikiyatristiyle yaptığı seanslar arasında gidip gelen hayatı.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-sopranos.svg"
     },
@@ -158,6 +164,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.2,
       "ozet": "Westeros'un soylu aileleri Demir Taht için savaşırken, kuzeydeki Sur'un ötesinde çok daha eski bir tehlike uyanır.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/game-of-thrones.svg"
     },
@@ -177,6 +184,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.1,
       "ozet": "Alkolik ve dâhi bilim insanı Rick ile çekingen torunu Morty'nin evrenler ve boyutlar arası çılgın maceraları.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/rick-and-morty.svg"
     },
@@ -196,6 +204,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.1,
       "ozet": "Annelerini geri getirmek için yasak bir simya deneyine kalkışan Elric kardeşler, kaybettiklerini geri kazanmak için yola çıkar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/fullmetal-alchemist-brotherhood.svg"
     },
@@ -215,6 +224,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.1,
       "ozet": "İnsanlığın dev duvarların ardında yaşadığı bir dünyada Eren Yeager ve arkadaşları, insanları yiyen Titanlara karşı savaşır.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/attack-on-titan.svg"
     },
@@ -234,6 +244,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.0,
       "ozet": "Sherlock Holmes ile Dr. Watson günümüz Londra'sında; klasik vakalar akıllı telefonlar ve bloglarla yeniden yorumlanır.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/sherlock.svg"
     },
@@ -253,6 +264,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.0,
       "ozet": "Her bölümde ayrı bir bilim kurgu, fantastik ya da gerilim hikâyesi anlatan, şaşırtıcı sonlarıyla ünlü antoloji dizisi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-twilight-zone.svg"
     },
@@ -272,6 +284,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.2,
       "ozet": "Sahte medyum geçmişi olan Patrick Jane, keskin gözlem gücüyle Kaliforniya Soruşturma Bürosu'na danışmanlık yapar; asıl hedefi ailesini öldüren Red John'dur.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-mentalist.svg"
     },
@@ -291,6 +304,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.6,
       "ozet": "Gündüzleri Miami polisinde kan analisti olan Dexter Morgan, geceleri yalnızca diğer katilleri hedef alan bir seri katildir.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/dexter.svg"
     },
@@ -310,6 +324,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 7.9,
       "ozet": "Aranan suçlu Raymond Reddington FBI'a teslim olur ve yalnızca genç ajan Elizabeth Keen ile çalışmak şartıyla tehlikeli suçluları ele vermeye başlar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-blacklist.svg"
     },
@@ -329,6 +344,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 7.5,
       "ozet": "Nükleer savaştan 97 yıl sonra uzaydaki son insanlar, gezegenin yaşanabilir olup olmadığını anlamak için 100 genç suçluyu Dünya'ya gönderir.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-100.svg"
     },
@@ -348,6 +364,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.9,
       "ozet": "Adı yazılan kişiyi öldüren bir defter bulan lise öğrencisi Light Yagami dünyayı suçlulardan temizlemeye kalkar; peşine dâhi dedektif L düşer.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/death-note.svg"
     },
@@ -367,6 +384,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.9,
       "ozet": "2071 yılında Bebop adlı gemide yaşayan bir grup ödül avcısının gezegenler arası maceraları ve geçmişleriyle hesaplaşması.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/cowboy-bebop.svg"
     },
@@ -386,6 +404,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 9.0,
       "ozet": "Mecnun'un Leyla'ya olan bitmeyen aşkı ve İsmail Abi, Erdal Bakkal gibi unutulmaz karakterlerle yaşadığı absürt maceralar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/leyla-ile-mecnun.svg"
     },
@@ -405,6 +424,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.9,
       "ozet": "Alzheimer teşhisi konan emekli adliye memuru Agâh Beyoğlu, her şeyi unutmadan önce geçmişin suçlularından hesap sormaya karar verir.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/sahsiyet.svg"
     },
@@ -424,6 +444,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.8,
       "ozet": "Ankara Cinayet Büro'da kuralları hiçe sayan Başkomiser Behzat Ç. ve ekibinin suçla ve kendi geçmişleriyle mücadelesi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/behzat-c.svg"
     },
@@ -443,6 +464,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.8,
       "ozet": "Çocuksuz bir çiftin evinde bir araya gelen şehirli kızlarla taşradan gelen gençlerin komik ve sıcak hikâyesi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/yedi-numara.svg"
     },
@@ -462,6 +484,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.8,
       "ozet": "1980 darbesine giden çalkantılı yıllarda geçen, bir ailenin ve bir aşkın siyasi kutuplaşma içindeki hikâyesi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/cemberimde-gul-oya.svg"
     },
@@ -481,6 +504,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.8,
       "ozet": "Boşandıktan sonra üç çocuğuyla birlikte yaşayan bir babanın aile hayatını ve gündelik dertlerini anlatan sevilen aile dizisi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/super-baba.svg"
     },
@@ -500,6 +524,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.8,
       "ozet": "Eski bir İstanbul çıkmazında yaşayan mahalle sakinlerinin komşuluk ve dostluk ilişkilerini mizahla anlatan dizi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/sasifelek-cikmazi.svg"
     },
@@ -519,6 +544,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.7,
       "ozet": "Samatya'da bir kebapçıda geçen, olgun yaşta yeniden filizlenen bir aşkı ve mahalle hayatını anlatan dizi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/ikinci-bahar.svg"
     },
@@ -538,6 +564,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.6,
       "ozet": "En yakın arkadaşı ve sevdiği kadın tarafından ihanete uğrayan Ömer, yıllar sonra yeni bir yüz ve yeni bir adla intikam için geri döner.",
+      "vikipediSayfasi": "tr:Ezel (dizi)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/ezel.svg"
     },
@@ -557,6 +584,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.6,
       "ozet": "Nişantaşı'nda yaşayan bir ailenin ve çevresinin modern şehir hayatıyla imtihanını anlatan komedi.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/avrupa-yakasi.svg"
     },
@@ -576,6 +604,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.6,
       "ozet": "Küçük bir tesisat işi yürüten iki kardeşin, zengin olma hayalleriyle girdikleri komik maceralar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/kardes-payi.svg"
     },
@@ -595,8 +624,69 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": null,
       "imdb": 8.6,
       "ozet": "Film çekme hayali kuran üç arkadaşın başlarına gelen absürt ve komik olaylar.",
+      "vikipediSayfasi": null,
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/isler-gucler.svg"
+    },
+    {
+      "id": "kurtlar-vadisi-pusu",
+      "ad": "Kurtlar Vadisi Pusu",
+      "bicim": "dizi",
+      "bicimAdi": "Dizi",
+      "tvmazeAdi": "Kurtlar Vadisi Pusu",
+      "baslangic": 2007,
+      "bitis": 2016,
+      "koken": "yerli",
+      "kokenAdi": "Yerli",
+      "tur": "aksiyon",
+      "turAdi": "Aksiyon & Macera",
+      "ulke": "Türkiye",
+      "yonetmen": null,
+      "imdb": 6.2,
+      "ozet": "Polat Alemdar ve ekibi, Türkiye'ye yönelik iç ve dış tehditlere karşı istihbarat ve operasyon dünyasında mücadele eder.",
+      "vikipediSayfasi": "tr:Kurtlar Vadisi Pusu",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/kurtlar-vadisi-pusu.svg"
+    },
+    {
+      "id": "prens",
+      "ad": "Prens",
+      "bicim": "dizi",
+      "bicimAdi": "Dizi",
+      "tvmazeAdi": "Prens",
+      "baslangic": 2023,
+      "bitis": 2025,
+      "koken": "yerli",
+      "kokenAdi": "Yerli",
+      "tur": "komedi",
+      "turAdi": "Komedi",
+      "ulke": "Türkiye",
+      "yonetmen": null,
+      "imdb": 8.2,
+      "ozet": "Bongomia krallığında ailesinin isim koymaya bile gerek görmediği ortanca kardeş Prens, kimsenin ciddiye almadığı sarayda tahtın dengelerini altüst eder.",
+      "vikipediSayfasi": "tr:Prens (dizi)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/prens.svg"
+    },
+    {
+      "id": "supernatural",
+      "ad": "Supernatural",
+      "bicim": "dizi",
+      "bicimAdi": "Dizi",
+      "tvmazeAdi": "Supernatural",
+      "baslangic": 2005,
+      "bitis": 2020,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "fantastik",
+      "turAdi": "Fantastik",
+      "ulke": "ABD",
+      "yonetmen": null,
+      "imdb": 8.4,
+      "ozet": "Sam ve Dean Winchester kardeşler, kayıp babalarının izini sürerken Amerika'yı dolaşıp hayaletler, iblisler ve doğaüstü yaratıklarla savaşır.",
+      "vikipediSayfasi": null,
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/supernatural.svg"
     },
     {
       "id": "following",
@@ -614,6 +704,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 7.5,
       "ozet": "Yazacakları için yabancıları gizlice takip eden genç bir yazar, onu kanatlarının altına alan bir hırsızla tanışır; Nolan'ın ilk uzun filmi.",
+      "vikipediSayfasi": "en:Following (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/following.svg"
     },
@@ -633,6 +724,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.4,
       "ozet": "Yeni anılar biriktiremeyen Leonard, karısının katilini notlar, fotoğraflar ve dövmeler yardımıyla arar; hikâye sondan başa doğru anlatılır.",
+      "vikipediSayfasi": "en:Memento (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/memento.svg"
     },
@@ -652,6 +744,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 7.2,
       "ozet": "Güneşin hiç batmadığı bir Alaska kasabasında cinayet araştıran dedektif Will Dormer, uykusuzlukla ve kendi vicdanıyla boğuşur.",
+      "vikipediSayfasi": "en:Insomnia (2002 film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/insomnia.svg"
     },
@@ -671,6 +764,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.2,
       "ozet": "Ailesinin ölümünden sonra korkularıyla yüzleşmeyi öğrenen Bruce Wayne, Gotham'ı suçtan kurtarmak için Batman olur.",
+      "vikipediSayfasi": "en:Batman Begins",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/batman-begins.svg"
     },
@@ -690,6 +784,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.5,
       "ozet": "Viktorya dönemi Londra'sında iki rakip sihirbaz, birbirini alt etmek için her şeyi göze alır.",
+      "vikipediSayfasi": "en:The Prestige (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-prestige.svg"
     },
@@ -709,6 +804,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 9.0,
       "ozet": "Batman, Gotham'ı kaosa sürükleyen Joker'e karşı ahlaki sınırlarını zorlayan bir mücadeleye girer.",
+      "vikipediSayfasi": "en:The Dark Knight",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-dark-knight.svg"
     },
@@ -728,6 +824,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.8,
       "ozet": "İnsanların rüyalarına girip sır çalan Dom Cobb'a imkânsız bir iş verilir: birinin zihnine bir fikir yerleştirmek.",
+      "vikipediSayfasi": "en:Inception",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/inception.svg"
     },
@@ -747,6 +844,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.4,
       "ozet": "Sekiz yıl sonra Bane'in Gotham'ı ele geçirmesiyle Bruce Wayne yeniden pelerini giymek zorunda kalır.",
+      "vikipediSayfasi": "en:The Dark Knight Rises",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-dark-knight-rises.svg"
     },
@@ -766,6 +864,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.7,
       "ozet": "Yaşanamaz hâle gelen Dünya'ya yeni bir yuva bulmak için bir grup astronot, bir solucan deliğinden geçerek uzak bir galaksiye gider.",
+      "vikipediSayfasi": "en:Interstellar (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/interstellar.svg"
     },
@@ -785,6 +884,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 7.8,
       "ozet": "1940'ta Dunkirk sahilinde kuşatılan Müttefik askerlerinin tahliyesi karadan, denizden ve havadan anlatılır.",
+      "vikipediSayfasi": "en:Dunkirk (2017 film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/dunkirk.svg"
     },
@@ -804,6 +904,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 7.3,
       "ozet": "Zamanı tersine akıtabilen bir teknolojiyle donanmış düşmana karşı Üçüncü Dünya Savaşı'nı önlemeye çalışan bir ajanın hikâyesi.",
+      "vikipediSayfasi": "en:Tenet (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/tenet.svg"
     },
@@ -823,6 +924,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.4,
       "ozet": "Atom bombasını geliştiren Manhattan Projesi'nin başındaki J. Robert Oppenheimer'ın hayatı ve taşıdığı vicdani yük.",
+      "vikipediSayfasi": "en:Oppenheimer (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/oppenheimer.svg"
     },
@@ -842,6 +944,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Christopher Nolan",
       "imdb": 8.5,
       "ozet": "Truva Savaşı'ndan sonra evine, İthaka'ya dönmeye çalışan Odysseus'un Homeros'tan uyarlanan destansı yolculuğu.",
+      "vikipediSayfasi": "en:The Odyssey (2026 film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-odyssey.svg"
     },
@@ -861,6 +964,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Makoto Shinkai",
       "imdb": 8.4,
       "ozet": "Tokyo'da yaşayan bir erkek ile kırsal bir kasabada yaşayan bir kız, uykularında bedenlerini değiştirmeye başlar.",
+      "vikipediSayfasi": "en:Your Name",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/your-name.svg"
     },
@@ -880,6 +984,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Hayao Miyazaki",
       "imdb": 8.6,
       "ozet": "Ruhlar dünyasına sürüklenen on yaşındaki Chihiro, ailesini kurtarmak için bir cadının işlettiği hamamda çalışmak zorunda kalır.",
+      "vikipediSayfasi": "en:Spirited Away",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/spirited-away.svg"
     },
@@ -899,6 +1004,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Hayao Miyazaki",
       "imdb": 8.3,
       "ozet": "Lanetlenen genç savaşçı Ashitaka, orman tanrıları ile ormanı yok eden demirci kasabası arasındaki savaşın ortasında kalır.",
+      "vikipediSayfasi": "en:Princess Mononoke",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/princess-mononoke.svg"
     },
@@ -918,6 +1024,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Hayao Miyazaki",
       "imdb": 8.2,
       "ozet": "Bir cadının laneti yüzünden yaşlı bir kadına dönüşen genç Sophie, büyücü Howl'un yürüyen şatosuna sığınır.",
+      "vikipediSayfasi": "en:Howl's Moving Castle (film)",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/howls-moving-castle.svg"
     },
@@ -937,6 +1044,7 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Hayao Miyazaki",
       "imdb": 8.1,
       "ozet": "Kırsala taşınan iki kız kardeş, evlerinin yakınındaki ormanda yaşayan sevimli orman ruhu Totoro ile tanışır.",
+      "vikipediSayfasi": "en:My Neighbor Totoro",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/my-neighbor-totoro.svg"
     },
@@ -956,8 +1064,169 @@ window.YEDEK_DIZI_VERISI = {
       "yonetmen": "Hayao Miyazaki",
       "imdb": 7.4,
       "ozet": "Annesini kaybeden Mahito, konuşan bir balıkçılın peşinden yaşayanlarla ölülerin dünyasının birbirine karıştığı bir yere girer.",
+      "vikipediSayfasi": "en:The Boy and the Heron",
       "yerelAfis": null,
       "yedekAfis": "img/yedek-afisler/the-boy-and-the-heron.svg"
+    },
+    {
+      "id": "toy-story",
+      "ad": "Toy Story",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 1995,
+      "bitis": 1995,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "John Lasseter",
+      "imdb": 8.3,
+      "ozet": "Andy'nin en sevdiği oyuncak kovboy Woody, yeni gelen uzay korucusu Buzz Lightyear'ı kıskanınca ikisi kendilerini evden uzakta bulur.",
+      "vikipediSayfasi": "en:Toy Story",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/toy-story.svg"
+    },
+    {
+      "id": "shrek",
+      "ad": "Shrek",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2001,
+      "bitis": 2001,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Andrew Adamson, Vicky Jenson",
+      "imdb": 7.9,
+      "ozet": "Bataklığını geri almak isteyen huysuz dev Shrek, konuşkan Eşek'le birlikte kulede kapalı Prenses Fiona'yı kurtarmaya gider.",
+      "vikipediSayfasi": "en:Shrek",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/shrek.svg"
+    },
+    {
+      "id": "ice-age",
+      "ad": "Ice Age",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2002,
+      "bitis": 2002,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Chris Wedge",
+      "imdb": 7.5,
+      "ozet": "Buz Çağı'nda mamut Manny, tembel hayvan Sid ve kılıç dişli kaplan Diego, kaybolan bir insan bebeği ailesine götürmek için yola çıkar.",
+      "vikipediSayfasi": "en:Ice Age (2002 film)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/ice-age.svg"
+    },
+    {
+      "id": "madagascar",
+      "ad": "Madagascar",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2005,
+      "bitis": 2005,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Eric Darnell, Tom McGrath",
+      "imdb": 6.9,
+      "ozet": "New York Hayvanat Bahçesi'nde rahat bir hayat süren aslan Alex ve arkadaşları, kendilerini bir anda Madagaskar'ın vahşi doğasında bulur.",
+      "vikipediSayfasi": "en:Madagascar (2005 film)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/madagascar.svg"
+    },
+    {
+      "id": "kung-fu-panda",
+      "ad": "Kung Fu Panda",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2008,
+      "bitis": 2008,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Mark Osborne, John Stevenson",
+      "imdb": 7.6,
+      "ozet": "Kung fu hayranı sakar panda Po, beklenmedik biçimde Ejderha Savaşçısı seçilir ve vadisini kötü Tai Lung'dan korumak zorunda kalır.",
+      "vikipediSayfasi": "en:Kung Fu Panda (film)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/kung-fu-panda.svg"
+    },
+    {
+      "id": "up",
+      "ad": "Up",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2009,
+      "bitis": 2009,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Pete Docter",
+      "imdb": 8.3,
+      "ozet": "Karısının hayalini gerçekleştirmek isteyen 78 yaşındaki Carl, evine binlerce balon bağlayıp Güney Amerika'ya uçar; yanında istemeden küçük izci Russell da vardır.",
+      "vikipediSayfasi": "en:Up (2009 film)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/up.svg"
+    },
+    {
+      "id": "zootopia",
+      "ad": "Zootopia",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2016,
+      "bitis": 2016,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Byron Howard, Rich Moore",
+      "imdb": 8.0,
+      "ozet": "Hayvanlar şehri Zootopia'nın ilk tavşan polisi Judy Hopps, kurnaz tilki Nick ile birlikte kayıp hayvanlar davasını çözmeye çalışır.",
+      "vikipediSayfasi": "en:Zootopia",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/zootopia.svg"
+    },
+    {
+      "id": "coco",
+      "ad": "Coco",
+      "bicim": "film",
+      "bicimAdi": "Film",
+      "tvmazeAdi": null,
+      "baslangic": 2017,
+      "bitis": 2017,
+      "koken": "yabanci",
+      "kokenAdi": "Yabancı",
+      "tur": "animasyon",
+      "turAdi": "Animasyon",
+      "ulke": "ABD",
+      "yonetmen": "Lee Unkrich",
+      "imdb": 8.4,
+      "ozet": "Müzisyen olmayı hayal eden Miguel, Ölüler Günü'nde atalarının yaşadığı rengârenk Ölüler Diyarı'na düşer.",
+      "vikipediSayfasi": "en:Coco (2017 film)",
+      "yerelAfis": null,
+      "yedekAfis": "img/yedek-afisler/coco.svg"
     }
   ]
 };

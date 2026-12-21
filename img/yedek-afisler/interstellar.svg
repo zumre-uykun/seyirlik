@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Interstellar için Seyirlik özel kapak tasarımı">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset="1" stop-color="#1a1423"/></linearGradient>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#3d3d3d"/><stop offset="1" stop-color="#141414"/></linearGradient>
 <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
 <rect width="240" height="360" fill="url(#g)"/>
-<circle cx="170" cy="90" r="30" fill="#e0b0ff" opacity=".8"/><ellipse cx="170" cy="90" rx="78" ry="20" fill="none" stroke="#e0b0ff" stroke-width="2" opacity=".6" transform="rotate(-18 170 90)"/><circle cx="60" cy="50" r="3" fill="#e0b0ff"/><circle cx="90" cy="130" r="2" fill="#e0b0ff"/>
+<circle cx="170" cy="90" r="30" fill="#ff5a5f" opacity=".8"/><ellipse cx="170" cy="90" rx="78" ry="20" fill="none" stroke="#ff5a5f" stroke-width="2" opacity=".6" transform="rotate(-18 170 90)"/><circle cx="60" cy="50" r="3" fill="#ff5a5f"/><circle cx="90" cy="130" r="2" fill="#ff5a5f"/>
 <rect width="240" height="360" fill="url(#k)"/>
-<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#e0b0ff">YABANCI FİLM</text>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ff5a5f">YABANCI FİLM</text>
 <text x="22" y="236" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="-0.5" fill="#ffffff">INTERSTELLAR</text>
-<line x1="22" y1="300" x2="70" y2="300" stroke="#e0b0ff" stroke-width="3"/>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#ff5a5f" stroke-width="3"/>
 <text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">2014  ·  ABD</text>
-<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#e0b0ff">★ 8.7</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ff5a5f">★ 8.7</text>
 </svg>

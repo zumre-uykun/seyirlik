@@ -2,8 +2,9 @@
  * diziler.js
  * Ana sayfa ve Dizi & Film sayfasının ortak kullandığı kodlar:
  *   - data/diziler.json dosyasını (diziler ve filmler) fetch + async/await ile okuma
- *   - dizi afişlerini TVmaze API'sinden (anahtarsız) canlı yükleme ve localStorage'da önbellekleme
- *     (TVmaze yalnızca dizileri kapsar; filmler Seyirlik'in kendi kapak tasarımıyla gösterilir)
+ *   - afişleri canlı yükleme ve localStorage'da önbellekleme. İki anahtarsız API kullanılır:
+ *       dizilerde TVmaze, filmlerde (ve TVmaze'de afişi olmayan dizilerde) Wikipedia
+ *     Afiş bulunamazsa Seyirlik'in kendi kapak tasarımı kalır.
  *   - bir kayıttan createElement ile afiş kartı oluşturma
  *   - dizi ayrıntılarını gösteren detay penceresi (<dialog>)
  *   - kartlardaki düğmeleri dinleme (olay yetkilendirme)
@@ -15,7 +16,15 @@ const YEDEK_AFIS_DESENI = /^img\/yedek-afisler\/[a-z0-9-]+\.svg$/;
 const YEREL_AFIS_DESENI = /^img\/afisler\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/;
 const TVMAZE_ARAMA_ADRESI = 'https://api.tvmaze.com/search/shows';
 const TVMAZE_AFIS_DESENI = /^https:\/\/static\.tvmaze\.com\/uploads\/images\/[a-z_]+\/\d+\/\d+\.(jpg|jpeg|png)$/;
+const VIKIPEDI_API_ADRESLERI = {
+  en: 'https://en.wikipedia.org/w/api.php',
+  tr: 'https://tr.wikipedia.org/w/api.php'
+};
+// "en:Inception" ya da "tr:Ezel (dizi)" biçimi: dil kodu + madde adı
+const VIKIPEDI_SAYFA_DESENI = /^(en|tr):([^\n#<>[\]{}|]{1,120})$/;
+const VIKIPEDI_AFIS_DESENI = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(en|tr|commons)\/[^\s"<>\\]+$/;
 const AFIS_ONBELLEK_SURESI_MS = 7 * 24 * 60 * 60 * 1000; // 7 gün
+const AFIS_ONBELLEK_SURUMU = 2; // afiş kaynakları değişince eski önbellek kayıtları geçersiz sayılır
 
 /* ---------- Veri ---------- */
 
@@ -101,16 +110,24 @@ function yayinYillari(dizi) {
   return dizi.baslangic === dizi.bitis ? String(dizi.baslangic) : `${dizi.baslangic}–${dizi.bitis}`;
 }
 
-/* ---------- TVmaze afişleri ---------- */
+/* ---------- Afişler (TVmaze + Wikipedia) ---------- */
 
 const bekleyenAfisler = new Map(); // aynı dizi için aynı anda iki istek gitmesin
-const afisKuyrugu = [];
-let calisanAfisIstegi = 0;
+
+/*
+ * İstek kuyrukları. TVmaze kısa sürede çok istek gelirse yanıt vermez; bu yüzden aynı anda
+ * en fazla 2 istek gider ve aralarında kısa bir bekleme olur. Wikipedia daha hızlı yanıt verir.
+ */
+const KUYRUKLAR = {
+  tvmaze: { bekleyen: [], calisan: 0, enFazla: 2, beklemeMs: 350 },
+  vikipedi: { bekleyen: [], calisan: 0, enFazla: 4, beklemeMs: 0 }
+};
 
 function afisOnbelleginiOku(id) {
   const tumu = Depo.oku(ANAHTARLAR.afisler, {});
   const kayit = tumu && typeof tumu === 'object' ? tumu[id] : null;
-  if (kayit && typeof kayit.zaman === 'number' && Date.now() - kayit.zaman < AFIS_ONBELLEK_SURESI_MS) {
+  if (kayit && kayit.surum === AFIS_ONBELLEK_SURUMU && typeof kayit.zaman === 'number'
+      && Date.now() - kayit.zaman < AFIS_ONBELLEK_SURESI_MS) {
     return kayit;
   }
   return null;
@@ -119,7 +136,12 @@ function afisOnbelleginiOku(id) {
 function afisOnbellegineYaz(id, afis) {
   const tumu = Depo.oku(ANAHTARLAR.afisler, {});
   const yeni = tumu && typeof tumu === 'object' ? tumu : {};
-  yeni[id] = { orta: afis ? afis.orta : null, buyuk: afis ? afis.buyuk : null, zaman: Date.now() };
+  yeni[id] = {
+    orta: afis ? afis.orta : null,
+    buyuk: afis ? afis.buyuk : null,
+    zaman: Date.now(),
+    surum: AFIS_ONBELLEK_SURUMU
+  };
   Depo.yaz(ANAHTARLAR.afisler, yeni);
 }
 
@@ -150,24 +172,93 @@ async function tvmazeAfisiniBul(dizi) {
   return orta ? { orta, buyuk } : null;
 }
 
-/* TVmaze kısa sürede çok istek gelirse yanıt vermez; istekler sıraya konur (aynı anda en fazla 2) */
-function kuyruguIslet() {
-  while (calisanAfisIstegi < 2 && afisKuyrugu.length > 0) {
-    const { dizi, coz } = afisKuyrugu.shift();
-    calisanAfisIstegi += 1;
-    tvmazeAfisiniBul(dizi)
-      .then((afis) => {
-        afisOnbellegineYaz(dizi.id, afis);
-        coz(afis);
-      })
-      .catch(() => coz(null)) // bağlantı yoksa yedek tasarım kalır
+function guvenliVikipediAdresi(adres) {
+  return typeof adres === 'string' && VIKIPEDI_AFIS_DESENI.test(adres) ? adres : null;
+}
+
+/* "en:Inception" -> { dil: 'en', baslik: 'Inception' }; geçersizse null */
+function vikipediSayfasiniCoz(dizi) {
+  const eslesme = typeof dizi.vikipediSayfasi === 'string' ? dizi.vikipediSayfasi.match(VIKIPEDI_SAYFA_DESENI) : null;
+  return eslesme ? { dil: eslesme[1], baslik: eslesme[2] } : null;
+}
+
+/*
+ * Wikipedia'ya sorar; maddenin ana görselini (filmlerde afiş) döndürür (yoksa null).
+ * MediaWiki API'si anahtar istemez; origin=* tarayıcıdan doğrudan çağrılabilmesini sağlar.
+ * pilicense=any: film afişleri telifli olduğu için "yalnızca özgür görseller" süzgeci kapatılır.
+ * Görsel projeye kopyalanmaz, Wikipedia'nın sunucusundan gösterilir.
+ */
+async function vikipediAfisiniBul(dizi) {
+  const sayfa = vikipediSayfasiniCoz(dizi);
+  if (!sayfa) {
+    return null;
+  }
+  const parametreler = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    origin: '*',
+    redirects: '1',
+    prop: 'pageimages',
+    piprop: 'thumbnail|original',
+    pithumbsize: '400',
+    pilicense: 'any',
+    titles: sayfa.baslik
+  });
+  const yanit = await fetch(`${VIKIPEDI_API_ADRESLERI[sayfa.dil]}?${parametreler}`);
+  if (!yanit.ok) {
+    throw new Error(`Wikipedia yanıtı: ${yanit.status}`);
+  }
+  const veri = await yanit.json();
+  const madde = veri && veri.query && Array.isArray(veri.query.pages) ? veri.query.pages[0] : null;
+  if (!madde || madde.missing) {
+    return null;
+  }
+  const orta = guvenliVikipediAdresi(madde.thumbnail && madde.thumbnail.source);
+  const buyuk = guvenliVikipediAdresi(madde.original && madde.original.source) || orta;
+  return orta ? { orta, buyuk } : null;
+}
+
+/* Bir işi kuyruğa ekler; sırası gelince çalıştırır ve sonucunu döndürür */
+function kuyrugaEkle(adi, is) {
+  return new Promise((coz, reddet) => {
+    KUYRUKLAR[adi].bekleyen.push({ is, coz, reddet });
+    kuyruguIslet(adi);
+  });
+}
+
+function kuyruguIslet(adi) {
+  const kuyruk = KUYRUKLAR[adi];
+  while (kuyruk.calisan < kuyruk.enFazla && kuyruk.bekleyen.length > 0) {
+    const { is, coz, reddet } = kuyruk.bekleyen.shift();
+    kuyruk.calisan += 1;
+    is()
+      .then(coz, reddet)
       .finally(() => {
         setTimeout(() => {
-          calisanAfisIstegi -= 1;
-          kuyruguIslet();
-        }, 350);
+          kuyruk.calisan -= 1;
+          kuyruguIslet(adi);
+        }, kuyruk.beklemeMs);
       });
   }
+}
+
+/* Dizilerde önce TVmaze, bulunamazsa Wikipedia; filmlerde doğrudan Wikipedia */
+async function afisKaynagindanBul(dizi) {
+  if (typeof dizi.tvmazeAdi === 'string' && dizi.tvmazeAdi !== '') {
+    try {
+      const afis = await kuyrugaEkle('tvmaze', () => tvmazeAfisiniBul(dizi));
+      if (afis) {
+        return afis;
+      }
+    } catch (hata) {
+      // TVmaze'ye ulaşılamadı: Wikipedia maddesi yoksa hata yukarı iletilir (sonuç önbelleğe yazılmaz)
+      if (!vikipediSayfasiniCoz(dizi)) {
+        throw hata;
+      }
+    }
+  }
+  return kuyrugaEkle('vikipedi', () => vikipediAfisiniBul(dizi));
 }
 
 /* Bir dizinin afiş adreslerini verir: { orta, buyuk } ya da null */
@@ -175,8 +266,9 @@ function afisBilgisiniAl(dizi) {
   if (typeof dizi.yerelAfis === 'string' && YEREL_AFIS_DESENI.test(dizi.yerelAfis)) {
     return Promise.resolve({ orta: dizi.yerelAfis, buyuk: dizi.yerelAfis });
   }
-  // TVmaze'de karşılığı olmayan kayıtlar (filmler) için istek gönderilmez
-  if (typeof dizi.tvmazeAdi !== 'string' || dizi.tvmazeAdi === '') {
+  // Ne TVmaze'de ne Wikipedia'da karşılığı olan kayıtlar için istek gönderilmez
+  const tvmazeVar = typeof dizi.tvmazeAdi === 'string' && dizi.tvmazeAdi !== '';
+  if (!tvmazeVar && !vikipediSayfasiniCoz(dizi)) {
     return Promise.resolve(null);
   }
   const onbellek = afisOnbelleginiOku(dizi.id);
@@ -184,10 +276,12 @@ function afisBilgisiniAl(dizi) {
     return Promise.resolve(onbellek.orta ? { orta: onbellek.orta, buyuk: onbellek.buyuk || onbellek.orta } : null);
   }
   if (!bekleyenAfisler.has(dizi.id)) {
-    const soz = new Promise((coz) => {
-      afisKuyrugu.push({ dizi, coz });
-      kuyruguIslet();
-    });
+    const soz = afisKaynagindanBul(dizi)
+      .then((afis) => {
+        afisOnbellegineYaz(dizi.id, afis);
+        return afis;
+      })
+      .catch(() => null); // bağlantı yoksa yedek tasarım kalır
     bekleyenAfisler.set(dizi.id, soz);
     soz.finally(() => bekleyenAfisler.delete(dizi.id));
   }
@@ -220,7 +314,7 @@ async function afisiYerlestir(resim, dizi, boyut = 'orta') {
         return;
       }
       resim.src = adres;
-      resim.alt = `${dizi.ad} dizisinin afişi`;
+      resim.alt = `${dizi.ad} ${dizi.bicim === 'film' ? 'filminin' : 'dizisinin'} afişi`;
       resim.classList.remove('afis-karti__resim--yukleniyor');
       coz(adres);
     });
@@ -341,6 +435,11 @@ const DetayPenceresi = {
       metin: "TVmaze'de ara ↗",
       nitelikler: { target: '_blank', rel: 'noopener noreferrer' }
     });
+    o.vikipedi = ogeOlustur('a', {
+      sinif: 'dugme dugme--ikincil',
+      metin: "Wikipedia'da aç ↗",
+      nitelikler: { target: '_blank', rel: 'noopener noreferrer' }
+    });
     o.onceki = ogeOlustur('button', { sinif: 'dugme dugme--sade dugme--kucuk', metin: '‹ Önceki', nitelikler: { type: 'button' } });
     o.sonraki = ogeOlustur('button', { sinif: 'dugme dugme--sade dugme--kucuk', metin: 'Sonraki ›', nitelikler: { type: 'button' } });
     o.sayac = ogeOlustur('span', { nitelikler: { 'aria-live': 'polite' } });
@@ -366,7 +465,7 @@ const DetayPenceresi = {
             ogeOlustur('span', { sinif: 'puan-cubugu__yol', nitelikler: { 'aria-hidden': 'true' } }, [o.cubuk])
           ]),
           o.ozet,
-          ogeOlustur('div', { sinif: 'detay__eylemler' }, [o.listeDugmesi, o.tvmaze]),
+          ogeOlustur('div', { sinif: 'detay__eylemler' }, [o.listeDugmesi, o.tvmaze, o.vikipedi]),
           ogeOlustur('div', { sinif: 'detay__gezinme' }, [o.onceki, o.sayac, o.sonraki])
         ])
       ])
@@ -420,10 +519,15 @@ const DetayPenceresi = {
     o.puan.textContent = `IMDb ${dizi.imdb.toFixed(1)} / 10`;
     o.cubuk.style.setProperty('--oran', String(dizi.imdb / 10));
     o.ozet.textContent = dizi.ozet;
-    // TVmaze yalnızca dizileri kapsar; filmlerde bu bağlantı gizlenir
+    // TVmaze yalnızca dizileri kapsar; filmlerde onun yerine Wikipedia maddesi bağlanır
     o.tvmaze.hidden = !dizi.tvmazeAdi;
     if (dizi.tvmazeAdi) {
       o.tvmaze.href = `https://www.tvmaze.com/search?${new URLSearchParams({ q: dizi.tvmazeAdi })}`;
+    }
+    const vikipedi = dizi.tvmazeAdi ? null : vikipediSayfasiniCoz(dizi);
+    o.vikipedi.hidden = !vikipedi;
+    if (vikipedi) {
+      o.vikipedi.href = `https://${vikipedi.dil}.wikipedia.org/wiki/${encodeURIComponent(vikipedi.baslik.replace(/ /g, '_'))}`;
     }
     o.sayac.textContent = `${this.sira + 1} / ${this.diziler.length}`;
     o.onceki.disabled = this.diziler.length < 2;

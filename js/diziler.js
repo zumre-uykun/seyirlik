@@ -1,9 +1,10 @@
 /*
  * diziler.js
- * Ana sayfa ve Diziler sayfasının ortak kullandığı kodlar:
- *   - data/diziler.json dosyasını fetch + async/await ile okuma
- *   - afişleri TVmaze API'sinden (anahtarsız) canlı yükleme ve localStorage'da önbellekleme
- *   - bir dizi nesnesinden createElement ile afiş kartı oluşturma
+ * Ana sayfa ve Dizi & Film sayfasının ortak kullandığı kodlar:
+ *   - data/diziler.json dosyasını (diziler ve filmler) fetch + async/await ile okuma
+ *   - dizi afişlerini TVmaze API'sinden (anahtarsız) canlı yükleme ve localStorage'da önbellekleme
+ *     (TVmaze yalnızca dizileri kapsar; filmler Seyirlik'in kendi kapak tasarımıyla gösterilir)
+ *   - bir kayıttan createElement ile afiş kartı oluşturma
  *   - dizi ayrıntılarını gösteren detay penceresi (<dialog>)
  *   - kartlardaki düğmeleri dinleme (olay yetkilendirme)
  */
@@ -87,6 +88,11 @@ function aramaIcinSadelestir(metin) {
     .trim();
 }
 
+/* "Yabancı film", "Yerli dizi" gibi kısa etiket */
+function kokenBicimEtiketi(dizi) {
+  return `${dizi.kokenAdi} ${dizi.bicimAdi.toLocaleLowerCase('tr')}`;
+}
+
 /* "2008–2013", tek yıllık diziler için "2019", süren diziler için "2013– (devam ediyor)" */
 function yayinYillari(dizi) {
   if (dizi.bitis === null) {
@@ -168,6 +174,10 @@ function kuyruguIslet() {
 function afisBilgisiniAl(dizi) {
   if (typeof dizi.yerelAfis === 'string' && YEREL_AFIS_DESENI.test(dizi.yerelAfis)) {
     return Promise.resolve({ orta: dizi.yerelAfis, buyuk: dizi.yerelAfis });
+  }
+  // TVmaze'de karşılığı olmayan kayıtlar (filmler) için istek gönderilmez
+  if (typeof dizi.tvmazeAdi !== 'string' || dizi.tvmazeAdi === '') {
+    return Promise.resolve(null);
   }
   const onbellek = afisOnbelleginiOku(dizi.id);
   if (onbellek) {
@@ -269,9 +279,11 @@ function afisKartiOlustur(dizi, sira = 0) {
   }, [ogeOlustur('span', { sinif: 'kalp', nitelikler: { 'aria-hidden': 'true' } })]);
   listeDugmesiniGuncelle(listeDugmesi, IzlemeListesi.icindeMi(dizi.id));
 
+  // Dizilerde tür, filmlerde yönetmen gösterilir
+  const ayrinti = dizi.bicim === 'film' && dizi.yonetmen ? dizi.yonetmen : dizi.turAdi;
   const bilgi = ogeOlustur('p', { sinif: 'afis-karti__bilgi' }, [
-    ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: dizi.kokenAdi }),
-    document.createTextNode(` ${yayinYillari(dizi)} · ${dizi.turAdi}`)
+    ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: kokenBicimEtiketi(dizi) }),
+    document.createTextNode(` ${yayinYillari(dizi)} · ${ayrinti}`)
   ]);
 
   kart.append(
@@ -400,15 +412,19 @@ const DetayPenceresi = {
     o.afis.alt = `${dizi.ad} için Seyirlik kapak tasarımı`;
     afisiYerlestir(o.afis, dizi, 'buyuk');
     o.rozetler.replaceChildren(
-      ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: dizi.kokenAdi }),
+      ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: kokenBicimEtiketi(dizi) }),
       ogeOlustur('span', { sinif: 'koken-rozeti', metin: dizi.turAdi })
     );
     o.baslik.textContent = dizi.ad;
-    o.bilgi.textContent = `${yayinYillari(dizi)} · ${dizi.ulke}`;
+    o.bilgi.textContent = [yayinYillari(dizi), dizi.ulke, dizi.yonetmen ? `Yönetmen: ${dizi.yonetmen}` : null].filter(Boolean).join(' · ');
     o.puan.textContent = `IMDb ${dizi.imdb.toFixed(1)} / 10`;
     o.cubuk.style.setProperty('--oran', String(dizi.imdb / 10));
     o.ozet.textContent = dizi.ozet;
-    o.tvmaze.href = `https://www.tvmaze.com/search?${new URLSearchParams({ q: dizi.tvmazeAdi })}`;
+    // TVmaze yalnızca dizileri kapsar; filmlerde bu bağlantı gizlenir
+    o.tvmaze.hidden = !dizi.tvmazeAdi;
+    if (dizi.tvmazeAdi) {
+      o.tvmaze.href = `https://www.tvmaze.com/search?${new URLSearchParams({ q: dizi.tvmazeAdi })}`;
+    }
     o.sayac.textContent = `${this.sira + 1} / ${this.diziler.length}`;
     o.onceki.disabled = this.diziler.length < 2;
     o.sonraki.disabled = this.diziler.length < 2;

@@ -2,8 +2,8 @@
  * anasayfa.js
  * Ana sayfa:
  *   - Vitrin: öne çıkan dizileri 7 saniyede bir değiştiren döngü (önceki/sonraki, noktalar, durdur)
- *   - Dizi seçici: yapım, tür ve en düşük IMDb puanına göre rastgele dizi önerir
- *   - Yabancı ve yerli dizi şeritleri (yatay kaydırma, ok düğmeleri)
+ *   - Seçici: biçim (dizi/film), yapım, tür ve en düşük IMDb puanına göre rastgele öneri yapar
+ *   - Şeritler: yabancı diziler, yerli diziler, filmler, anime (yatay kaydırma, ok düğmeleri)
  *   - Sayaçlar ve tür kartları
  */
 (() => {
@@ -12,10 +12,15 @@
   const VITRIN_SURESI_MS = 7000;
   const TUR_RENKLERI = {
     suc: ['#1d1f27', '#7a1d2a'],
+    gerilim: ['#141a2e', '#3a4a7a'],
     dram: ['#1b2340', '#4b3f8f'],
-    komedi: ['#5c2a0c', '#d9822b'],
+    tarih: ['#2a2014', '#7a5a2a'],
+    aksiyon: ['#2a0f0f', '#b33a2a'],
+    bilimkurgu: ['#0b1d2e', '#1f6f8b'],
     fantastik: ['#0f2a2a', '#2d7a6e'],
-    animasyon: ['#2a1036', '#b0306f']
+    komedi: ['#5c2a0c', '#d9822b'],
+    animasyon: ['#2a1036', '#b0306f'],
+    anime: ['#3a0d22', '#e0457b']
   };
   const hareketAzaltilsin = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -35,6 +40,9 @@
   const seciciSonuc = document.getElementById('seciciSonuc');
   const yabanciSerit = document.getElementById('yabanciSerit');
   const yerliSerit = document.getElementById('yerliSerit');
+  const filmSerit = document.getElementById('filmSerit');
+  const animeSerit = document.getElementById('animeSerit');
+  const SERITLER = [yabanciSerit, yerliSerit, filmSerit, animeSerit];
 
   let tumDiziler = [];
   let vitrinDizileri = [];
@@ -45,15 +53,18 @@
   let sonSecilen = null;
 
   const puanaGore = (a, b) => b.imdb - a.imdb || a.ad.localeCompare(b.ad, 'tr');
-  const kokeneGore = (koken) => tumDiziler.filter((dizi) => dizi.koken === koken).sort(puanaGore);
+  // Yalnızca diziler, yapıma (yerli/yabancı) göre, IMDb puanı sırasıyla
+  const kokeneGoreDiziler = (koken) => tumDiziler.filter((dizi) => dizi.bicim === 'dizi' && dizi.koken === koken).sort(puanaGore);
+  const filmler = () => tumDiziler.filter((dizi) => dizi.bicim === 'film').sort(puanaGore);
 
   /* ---------- Vitrin ---------- */
 
-  /* Yabancı ve yerli zirveden üçer dizi, sırayla: yabancı, yerli, yabancı... */
+  /* Yabancı dizi, yerli dizi ve film zirvesinden ikişer yapım, sırayla dönüşümlü */
   function vitrinDizileriniSec() {
-    const yabanci = kokeneGore('yabanci').slice(0, 3);
-    const yerli = kokeneGore('yerli').slice(0, 3);
-    return yabanci.flatMap((dizi, i) => [dizi, yerli[i]]).filter(Boolean);
+    const yabanci = kokeneGoreDiziler('yabanci').slice(0, 2);
+    const yerli = kokeneGoreDiziler('yerli').slice(0, 2);
+    const film = filmler().slice(0, 2);
+    return yabanci.flatMap((dizi, i) => [dizi, yerli[i], film[i]]).filter(Boolean);
   }
 
   /* CSS değişkenindeki göreli adres css/ klasörüne göre çözülmesin diye tam adrese çevrilir */
@@ -71,14 +82,14 @@
 
     vitrinMetin.replaceChildren(
       ogeOlustur('p', { sinif: 'vitrin__ust' }, [
-        ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: dizi.kokenAdi }),
+        ogeOlustur('span', { sinif: `koken-rozeti koken-rozeti--${dizi.koken}`, metin: kokenBicimEtiketi(dizi) }),
         document.createTextNode(` ${dizi.turAdi}`)
       ]),
       ogeOlustur('h2', { sinif: 'vitrin__baslik', metin: dizi.ad }),
       ogeOlustur('p', { sinif: 'vitrin__bilgi' }, [
         ogeOlustur('span', { sinif: 'imdb-rozeti', metin: `IMDb ${dizi.imdb.toFixed(1)}` }),
         ogeOlustur('span', { metin: yayinYillari(dizi) }),
-        ogeOlustur('span', { metin: dizi.ulke })
+        ogeOlustur('span', { metin: dizi.yonetmen ? `${dizi.ulke} · ${dizi.yonetmen}` : dizi.ulke })
       ]),
       ogeOlustur('p', { sinif: 'vitrin__ozet', metin: dizi.ozet }),
       ogeOlustur('div', { sinif: 'vitrin__eylemler' }, [
@@ -220,11 +231,11 @@
     const sonucIc = ogeOlustur('div', { sinif: 'secici__sonuc-ic' }, [
       afisResmiOlustur(dizi, 'secici__afis'),
       ogeOlustur('div', {}, [
-        ogeOlustur('p', { sinif: 'ust-etiket', metin: `${dizi.kokenAdi} · ${dizi.turAdi}` }),
+        ogeOlustur('p', { sinif: 'ust-etiket', metin: `${kokenBicimEtiketi(dizi)} · ${dizi.turAdi}` }),
         ogeOlustur('h3', { metin: dizi.ad }),
         ogeOlustur('p', {}, [
           ogeOlustur('span', { sinif: 'imdb-rozeti', metin: `IMDb ${dizi.imdb.toFixed(1)}` }),
-          document.createTextNode(`  ${yayinYillari(dizi)} · ${dizi.ulke}`)
+          document.createTextNode(`  ${yayinYillari(dizi)} · ${dizi.yonetmen || dizi.ulke}`)
         ]),
         ogeOlustur('p', { metin: dizi.ozet }),
         ogeOlustur('div', { sinif: 'secici__sonuc-eylemler' }, [
@@ -239,16 +250,18 @@
   }
 
   function diziSec() {
+    const bicim = seciciFormu.elements.seciciBicim.value;
     const koken = seciciFormu.elements.seciciKoken.value;
     const tur = seciciTur.value;
     const enAz = Number(seciciPuan.value);
     const adaylar = tumDiziler.filter((dizi) =>
+      (bicim === 'hepsi' || dizi.bicim === bicim) &&
       (koken === 'hepsi' || dizi.koken === koken) &&
       (tur === 'hepsi' || dizi.tur === tur) &&
       dizi.imdb >= enAz - 0.001);
 
     if (adaylar.length === 0) {
-      durumGoster(seciciSonuc, 'bilgi', 'Bu seçimlere uyan dizi yok.', 'Türü "Fark etmez" yap ya da en düşük IMDb puanını azalt.');
+      durumGoster(seciciSonuc, 'bilgi', 'Bu seçimlere uyan yapım yok.', 'Türü ya da biçimi "Fark etmez" yap veya en düşük IMDb puanını azalt.');
       return;
     }
 
@@ -324,8 +337,10 @@
   }
 
   function seritleriKur() {
-    seridiDoldur(yabanciSerit, kokeneGore('yabanci'));
-    seridiDoldur(yerliSerit, kokeneGore('yerli'));
+    seridiDoldur(yabanciSerit, kokeneGoreDiziler('yabanci'));
+    seridiDoldur(yerliSerit, kokeneGoreDiziler('yerli'));
+    seridiDoldur(filmSerit, filmler());
+    seridiDoldur(animeSerit, tumDiziler.filter((dizi) => dizi.tur === 'anime').sort(puanaGore));
 
     document.querySelectorAll('[data-serit]').forEach((dugme) => {
       dugme.addEventListener('click', () => {
@@ -333,14 +348,11 @@
         serit.scrollBy({ left: Number(dugme.dataset.yon) * serit.clientWidth * 0.85, behavior: 'smooth' });
       });
     });
-    [yabanciSerit, yerliSerit].forEach((serit) => {
+    SERITLER.forEach((serit) => {
       serit.addEventListener('scroll', () => okDugmeleriniGuncelle(serit), { passive: true });
       okDugmeleriniGuncelle(serit);
     });
-    window.addEventListener('resize', () => {
-      okDugmeleriniGuncelle(yabanciSerit);
-      okDugmeleriniGuncelle(yerliSerit);
-    });
+    window.addEventListener('resize', () => SERITLER.forEach(okDugmeleriniGuncelle));
   }
 
   /* ---------- Sayaçlar ve türler ---------- */
@@ -352,8 +364,8 @@
 
   function sayaclariDoldur() {
     const toplamPuan = tumDiziler.reduce((toplam, dizi) => toplam + dizi.imdb, 0);
-    document.getElementById('sayacYerli').textContent = String(kokeneGore('yerli').length);
-    document.getElementById('sayacYabanci').textContent = String(kokeneGore('yabanci').length);
+    document.getElementById('sayacDizi').textContent = String(tumDiziler.filter((dizi) => dizi.bicim === 'dizi').length);
+    document.getElementById('sayacFilm').textContent = String(filmler().length);
     document.getElementById('sayacPuan').textContent = (toplamPuan / tumDiziler.length).toFixed(1);
     listeSayaciniGuncelle();
   }
@@ -366,7 +378,7 @@
         nitelikler: { href: `diziler.html?tur=${encodeURIComponent(kod)}` }
       }, [
         ogeOlustur('span', { sinif: 'tur-karti__ad', metin: ad }),
-        ogeOlustur('span', { sinif: 'tur-karti__sayi', metin: `${sayi} dizi` })
+        ogeOlustur('span', { sinif: 'tur-karti__sayi', metin: `${sayi} yapım` })
       ]);
       const renkler = TUR_RENKLERI[kod] || TUR_RENKLERI.suc;
       link.style.setProperty('--tur-renk-1', renkler[0]);
@@ -379,7 +391,7 @@
   /* ---------- Başlat ---------- */
 
   async function anaSayfayiYukle() {
-    durumGoster(durumAlani, 'yukleniyor', 'Diziler yükleniyor…');
+    durumGoster(durumAlani, 'yukleniyor', 'Diziler ve filmler yükleniyor…');
     try {
       const veri = await diziVerisiniGetir();
       tumDiziler = veri.diziler;
@@ -397,7 +409,7 @@
       seciciyiKur(veri);
       document.getElementById('imdbNotu').textContent = typeof veri.imdbNotu === 'string' ? veri.imdbNotu : '';
     } catch (hata) {
-      durumGoster(durumAlani, 'hata', 'Diziler yüklenemedi.', hata.message, anaSayfayiYukle);
+      durumGoster(durumAlani, 'hata', 'Diziler ve filmler yüklenemedi.', hata.message, anaSayfayiYukle);
     }
   }
 

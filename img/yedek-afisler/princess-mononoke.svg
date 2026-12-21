@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Princess Mononoke için Seyirlik özel kapak tasarımı">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#e43f5a"/><stop offset="1" stop-color="#1b1b2f"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="240" height="360" fill="url(#g)"/>
+<circle cx="170" cy="90" r="56" fill="#ffd6e0" opacity=".85"/><path d="M0 150 Q60 120 120 150 T240 140 L240 175 L0 175 Z" fill="#ffd6e0" opacity=".25"/>
+<rect width="240" height="360" fill="url(#k)"/>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ffd6e0">ANİME FİLM</text>
+<text x="22" y="199" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">PRINCESS</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">MONONOKE</text>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#ffd6e0" stroke-width="3"/>
+<text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">1997  ·  Japonya</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffd6e0">★ 8.3</text>
+</svg>

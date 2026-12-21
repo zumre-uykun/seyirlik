@@ -25,13 +25,13 @@
 
   const TASLAK_ALANLARI = ['adSoyad', 'eposta', 'konu', 'diziAdi', 'mesaj'];
   const ALAN_ADLARI = {
-    adSoyad: 'Zümre Uykun',
+    adSoyad: 'Ad soyad',
     eposta: 'E-posta',
     konu: 'Konu',
-    diziAdi: 'Dizi adı',
+    diziAdi: 'Dizi ya da film adı',
     mesaj: 'Mesaj'
   };
-  const KONU_METINLERI = { oneri: 'Dizi önerisi', hata: 'Hata bildirimi', diger: 'Diğer' };
+  const KONU_METINLERI = { oneri: 'Dizi ya da film önerisi', hata: 'Hata bildirimi', diger: 'Diğer' };
   const EPOSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const AD_DESENI = /^[\p{L}\s.'-]+$/u;
 
@@ -65,7 +65,7 @@
     }
     if (alan.name === 'adSoyad') {
       if (!AD_DESENI.test(deger)) {
-        return 'Zümre Uykun yalnızca harf ve boşluk içermeli.';
+        return 'Ad soyad yalnızca harf ve boşluk içermeli.';
       }
       if (deger.split(/\s+/).length < 2) {
         return 'Adını ve soyadını birlikte yaz.';
@@ -109,7 +109,7 @@
     formOzet.textContent = '';
   }
 
-  /* "Dizi önerisi" seçilince dizi adı alanı görünür ve zorunlu olur */
+  /* "Dizi ya da film önerisi" seçilince ad alanı görünür ve zorunlu olur */
   function konuyaGoreAlanlariAyarla() {
     const oneriMi = konu.value === 'oneri';
     diziAdiAlani.classList.toggle('alan--gizli', !oneriMi);

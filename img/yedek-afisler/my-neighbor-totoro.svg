@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="My Neighbor Totoro için Seyirlik özel kapak tasarımı">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6b4f3a"/><stop offset="1" stop-color="#201a14"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<rect width="240" height="360" fill="url(#g)"/>
+<circle cx="170" cy="90" r="56" fill="#f2cc8f" opacity=".85"/><path d="M0 150 Q60 120 120 150 T240 140 L240 175 L0 175 Z" fill="#f2cc8f" opacity=".25"/>
+<rect width="240" height="360" fill="url(#k)"/>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#f2cc8f">ANİME FİLM</text>
+<text x="22" y="208" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="900" letter-spacing="-0.5" fill="#ffffff">MY NEIGHBOR</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="900" letter-spacing="-0.5" fill="#ffffff">TOTORO</text>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#f2cc8f" stroke-width="3"/>
+<text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">1988  ·  Japonya</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#f2cc8f">★ 8.1</text>
+</svg>

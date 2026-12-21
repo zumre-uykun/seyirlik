@@ -1802,7 +1802,7 @@ textarea,
 
 .tur-karti__ad {
   font-family: var(--font-baslik);
-  font-size: 1.3rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
   font-weight: 800;
   font-stretch: 85%;
   line-height: 1.1;
@@ -2244,7 +2244,7 @@ textarea,
   }
 
   .tur-izgarasi {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .dizi-izgarasi {

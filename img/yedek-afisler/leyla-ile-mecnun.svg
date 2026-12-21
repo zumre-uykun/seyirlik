@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Leyla ile Mecnun için Seyirlik özel kapak tasarımı">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#7a1d3a"/><stop offset="1" stop-color="#2b0f1e"/></linearGradient>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#3a506b"/><stop offset="1" stop-color="#0b132b"/></linearGradient>
 <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
 <rect width="240" height="360" fill="url(#g)"/>
-<circle cx="40" cy="60" r="14" fill="#ff8a8f" opacity=".3"/><circle cx="78" cy="94" r="20" fill="#ff8a8f" opacity=".4"/><circle cx="116" cy="60" r="26" fill="#ff8a8f" opacity=".5"/><circle cx="154" cy="94" r="14" fill="#ff8a8f" opacity=".6"/><circle cx="192" cy="60" r="20" fill="#ff8a8f" opacity=".3"/><circle cx="230" cy="94" r="26" fill="#ff8a8f" opacity=".4"/>
+<circle cx="40" cy="60" r="14" fill="#5bc0be" opacity=".3"/><circle cx="78" cy="94" r="20" fill="#5bc0be" opacity=".4"/><circle cx="116" cy="60" r="26" fill="#5bc0be" opacity=".5"/><circle cx="154" cy="94" r="14" fill="#5bc0be" opacity=".6"/><circle cx="192" cy="60" r="20" fill="#5bc0be" opacity=".3"/><circle cx="230" cy="94" r="26" fill="#5bc0be" opacity=".4"/>
 <rect width="240" height="360" fill="url(#k)"/>
-<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#ff8a8f">YERLİ DİZİ</text>
+<text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#5bc0be">YERLİ DİZİ</text>
 <text x="22" y="203" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5" fill="#ffffff">LEYLA İLE</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5" fill="#ffffff">MECNUN</text>
-<line x1="22" y1="300" x2="70" y2="300" stroke="#ff8a8f" stroke-width="3"/>
+<line x1="22" y1="300" x2="70" y2="300" stroke="#5bc0be" stroke-width="3"/>
 <text x="22" y="324" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" opacity=".85">2011–2023  ·  Türkiye</text>
-<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ff8a8f">★ 9.0</text>
+<text x="218" y="324" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5bc0be">★ 9.0</text>
 </svg>

@@ -2,7 +2,7 @@
 <defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#1b4965"/><stop offset="1" stop-color="#0d1b2a"/></linearGradient>
 <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
 <rect width="240" height="360" fill="url(#g)"/>
-<circle cx="170" cy="96" r="78" fill="#7fd1ff" opacity=".22"/><circle cx="200" cy="70" r="40" fill="#7fd1ff" opacity=".35"/>
+<line x1="20" y1="40" x2="20" y2="160" stroke="#7fd1ff" stroke-width="2" opacity=".2"/><line x1="50" y1="40" x2="50" y2="160" stroke="#7fd1ff" stroke-width="3" opacity=".3"/><line x1="80" y1="40" x2="80" y2="160" stroke="#7fd1ff" stroke-width="4" opacity=".4"/><line x1="110" y1="40" x2="110" y2="160" stroke="#7fd1ff" stroke-width="2" opacity=".5"/><line x1="140" y1="40" x2="140" y2="160" stroke="#7fd1ff" stroke-width="3" opacity=".6"/><line x1="170" y1="40" x2="170" y2="160" stroke="#7fd1ff" stroke-width="4" opacity=".2"/><line x1="200" y1="40" x2="200" y2="160" stroke="#7fd1ff" stroke-width="2" opacity=".3"/><line x1="230" y1="40" x2="230" y2="160" stroke="#7fd1ff" stroke-width="3" opacity=".4"/>
 <rect width="240" height="360" fill="url(#k)"/>
 <text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#7fd1ff">YABANCI DİZİ</text>
 <text x="22" y="199" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">BAND OF</text><text x="22" y="238" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">BROTHERS</text>

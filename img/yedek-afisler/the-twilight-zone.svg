@@ -2,7 +2,7 @@
 <defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6b4f3a"/><stop offset="1" stop-color="#201a14"/></linearGradient>
 <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
 <rect width="240" height="360" fill="url(#g)"/>
-<path d="M0 170 L60 90 L100 130 L150 50 L240 170 Z" fill="#f2cc8f" opacity=".3"/><circle cx="190" cy="52" r="18" fill="#f2cc8f" opacity=".7"/>
+<circle cx="170" cy="90" r="30" fill="#f2cc8f" opacity=".8"/><ellipse cx="170" cy="90" rx="78" ry="20" fill="none" stroke="#f2cc8f" stroke-width="2" opacity=".6" transform="rotate(-18 170 90)"/><circle cx="60" cy="50" r="3" fill="#f2cc8f"/><circle cx="90" cy="130" r="2" fill="#f2cc8f"/>
 <rect width="240" height="360" fill="url(#k)"/>
 <text x="22" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#f2cc8f">YABANCI DİZİ</text>
 <text x="22" y="162" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">THE</text><text x="22" y="201" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">TWILIGHT</text><text x="22" y="240" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5" fill="#ffffff">ZONE</text>

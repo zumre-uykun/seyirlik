@@ -2377,6 +2377,15 @@ textarea,
     z-index: 20;
   }
 
+  /* Üst bilgi ile yapışkan araç çubuğu arasındaki ince boşluktan kayan kartlar görünmesin */
+  .arac-cubugu::before {
+    content: "";
+    position: absolute;
+    inset: auto -1px 100% -1px;
+    height: calc(var(--bosluk-s) + 1px);
+    background: var(--renk-zemin);
+  }
+
   .iletisim-izgarasi {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
